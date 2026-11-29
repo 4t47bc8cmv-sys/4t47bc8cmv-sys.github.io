@@ -48,7 +48,6 @@ const htmlFiles = walk(ROOT, new Set(['.html'])).sort();
 const contentPages = new Set([
   'index.html',
   'about.html',
-  'contact.html',
   'privacy.html',
   'terms.html'
 ]);
