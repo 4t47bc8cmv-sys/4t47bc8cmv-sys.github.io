@@ -990,7 +990,7 @@
         <div class="kv-nav-col">
           <h4>🎮 Games &amp; Modes</h4>
           <a class="kv-nav-link featured" data-kv-tip="desktop-meltdown" href="${root}games/desktop-meltdown.html"><span>🔥 Desktop Meltdown</span></a>
-          <a class="kv-nav-link" data-kv-tip="multiplayer" href="${root}index.html#multiplayer"><span>⚔️ Split-Screen &amp; Ghost DNA</span></a>
+          <a class="kv-nav-link" data-kv-tip="multiplayer" href="/#multiplayer"><span>⚔️ Split-Screen &amp; Ghost DNA</span></a>
           <div class="kv-vol-group"><div class="kv-vol-label">Volume 1 · Essentials</div>${v1Links}</div>
           <div class="kv-vol-group"><div class="kv-vol-label">Volume 2 · System &amp; Windows</div>${v2Links}</div>
         </div>
@@ -1006,7 +1006,7 @@
         <div class="kv-nav-col">
           <h4>📚 Guides &amp; Info</h4>
           ${guideLinks}
-          <a class="kv-nav-link" data-kv-tip="guides" href="${root}index.html#guide"><span>❓ How to Play / Overview</span></a>
+          <a class="kv-nav-link" data-kv-tip="guides" href="/#guide"><span>❓ How to Play / Overview</span></a>
           <div style="border-top:1px solid #1e2631;margin:8px 0;padding-top:6px;">
             <a class="kv-nav-link" data-kv-tip="about" href="${root}about.html">ℹ️ About Keyverse</a>
             <a class="kv-nav-link" data-kv-tip="contact" href="${root}contact.html">✉️ Contact</a>
