@@ -1,0 +1,41 @@
+name: AdSense & SEO Guardrail
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '0 13 * * 0'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  adsense-guardrail:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Run AdSense & SEO Guardrail
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          GITHUB_EVENT_NAME: ${{ github.event_name }}
+        run: node scripts/adsense-guardrail.mjs
+
+      - name: Auto-commit and push guardrail fixes
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add -A
+            git commit -m "Auto-fix AdSense guardrails & canonicals"
+            git push
+          else
+            echo "All AdSense guardrails clean — no auto-fixes needed."
+          fi

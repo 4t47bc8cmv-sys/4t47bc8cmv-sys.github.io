@@ -649,9 +649,10 @@ ${proTipsHTML}
       </ul>
 
       <div class="game-guide-nav">
-        <a href="../index.html">← Back to Keyverse Home</a>
-        <a href="../index.html#games">Browse All 10 Games</a>
+        <a href="/">← Back to Keyverse Home</a>
+        <a href="/#games">Browse All 10 Games</a>
         <a href="../about.html">About Keyverse</a>
+        <a href="../contact.html">Contact</a>
         <a href="../privacy.html">Privacy Policy</a>
         <a href="../terms.html">Terms of Service</a>
       </div>
