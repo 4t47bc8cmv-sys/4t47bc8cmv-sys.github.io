@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HPCMTG7133"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HPCMTG7133');
+</script>
+<meta charset="UTF-8">
+<meta name="google-adsense-account" content="ca-pub-2120991969522232">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2120991969522232" crossorigin="anonymous"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>macOS Window Tiling, Mission Control &amp; Spaces Guide — Keyverse</title>
+<meta name="description" content="Master macOS window management: native Sequoia window tiling, Mission Control, virtual Spaces, Command+H vs Command+M vs Command+W, and multi-monitor workflows.">
+<link rel="canonical" href="https://keyversegames.com/guides/macos-window-tiling-and-mission-control.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#0b0e11; --surface:#12161b; --surface-2:#171c22; --border:#262d36; --divider:#1d232a; --text:#e7ecef; --muted:#9aa5af; --faint:#75828e; --primary:#13f2b0; --accent-2:#7c9dff; --warn:#f9e2af; --font-display:'JetBrains Mono','SF Mono',Menlo,monospace; --font-body:'Inter',-apple-system,BlinkMacSystemFont,sans-serif; }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{min-height:100vh;font-family:var(--font-body);background:var(--bg);color:var(--text);line-height:1.75;}
+  a{color:var(--primary);text-decoration:none;} a:hover{text-decoration:underline;}
+  .wrap{max-width:920px;margin-inline:auto;padding-inline:1.5rem;}
+  .breadcrumbs{font-size:.84rem;color:var(--faint);margin-bottom:1rem;font-family:var(--font-display);}
+  main{padding-block:2rem 4rem;}
+  .kicker{display:inline-block;font-family:var(--font-display);font-size:.78rem;color:var(--primary);background:rgba(19,242,176,.12);border:1px solid rgba(19,242,176,.3);padding:.3rem .85rem;border-radius:9999px;margin-bottom:1rem;}
+  h1{font-family:var(--font-display);font-size:clamp(1.7rem,3vw,2.4rem);line-height:1.22;margin-bottom:1rem;}
+  .lead{color:var(--muted);font-size:1.05rem;max-width:68ch;margin-bottom:1rem;}
+  .byline{font-size:.85rem;color:var(--muted);margin-bottom:2rem;}
+  article.card{background:var(--surface);border:1px solid var(--border);border-radius:1rem;padding:2rem;margin-bottom:1.75rem;}
+  h2{font-family:var(--font-display);font-size:1.3rem;color:var(--primary);margin-bottom:.9rem;}
+  h3{font-family:var(--font-display);font-size:1.05rem;color:var(--text);margin:1.35rem 0 .6rem;}
+  p{color:var(--muted);margin-bottom:1rem;}
+  ul{padding-left:1.35rem;color:var(--muted);margin-bottom:1rem;}
+  li{margin-bottom:.45rem;}
+  kbd{display:inline-block;padding:.12rem .45rem;font-family:var(--font-display);font-size:.8rem;font-weight:700;color:var(--primary);background:var(--surface-2);border:1px solid var(--border);border-radius:5px;}
+  table{width:100%;border-collapse:collapse;margin:1rem 0;font-size:.92rem;}
+  th,td{text-align:left;padding:.75rem;border-bottom:1px solid var(--divider);color:var(--muted);vertical-align:top;}
+  th{font-family:var(--font-display);color:var(--text);font-size:.8rem;text-transform:uppercase;letter-spacing:.05em;background:var(--surface-2);}
+  .diagram-box{background:#0f141b;border:1px solid var(--border);border-radius:.75rem;padding:1rem;margin:1.25rem 0;overflow-x:auto;}
+  footer{border-top:1px solid var(--divider);padding-block:2rem;color:var(--faint);font-size:.88rem;display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="breadcrumbs"><a href="../index.html">Home</a> / <a href="../index.html#guides">Guides</a> / Window Tiling &amp; Mission Control</div>
+  <span class="kicker">● Workspace Architecture</span>
+  <h1>macOS Window Tiling, Mission Control &amp; Virtual Spaces</h1>
+  <p class="lead">Cluttered desktops slow down every task. Modern macOS combines native edge-snapping Window Tiling, Mission Control overviews, and virtual Spaces so you can keep code, docs, and browsers cleanly separated without dragging window corners.</p>
+  <div class="byline">By <strong>Elmer Cruz Jr (EJ)</strong> · Mountain Rock State LLC · Editorial macOS Productivity Reference</div>
+
+  <article class="card">
+    <h2>Native Window Tiling vs. Full Screen Mode</h2>
+    <p>Until recently, Mac users needed third-party utilities like Rectangle or Magnet for keyboard window snapping. Starting in macOS Sequoia, Apple built native <strong>Window Tiling</strong> directly into the Window menu and keyboard layer. Using <kbd>Fn</kbd> + <kbd>⌃ Ctrl</kbd> + Arrow keys snaps the active window to the left half, right half, top, or bottom of your display—and <kbd>Fn</kbd> + <kbd>⌃ Ctrl</kbd> + <kbd>R</kbd> restores its previous dimensions.</p>
+    <p>Full Screen mode (<kbd>⌃ Ctrl</kbd> + <kbd>⌘</kbd> + <kbd>F</kbd>) behaves differently from Window Tiling: instead of resizing a window inside your current desktop, macOS spawns a dedicated virtual Space for that app and hides the menu bar. If you constantly compare two documents side by side, native left/right tiling is dramatically faster than swiping between full-screen Spaces.</p>
+
+    <div class="diagram-box">
+      <svg viewBox="0 0 760 220" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram of macOS Virtual Spaces, Window Tiling, and App Cycling">
+        <rect x="2" y="2" width="756" height="216" rx="12" fill="#0d1218" stroke="#262d36" stroke-width="2"/>
+        <rect x="16" y="16" width="228" height="148" rx="8" fill="#12161b" stroke="#13f2b0" stroke-width="1.5"/>
+        <text x="28" y="38" fill="#13f2b0" font-family="monospace" font-size="12" font-weight="bold">Desktop 1 (Tiled)</text>
+        <rect x="26" y="48" width="98" height="104" rx="5" fill="#171c22" stroke="#2b3544"/>
+        <text x="36" y="72" fill="#e7ecef" font-family="monospace" font-size="11">Left Half</text>
+        <text x="36" y="92" fill="#9aa5af" font-family="monospace" font-size="10">Fn+⌃+←</text>
+        <rect x="134" y="48" width="98" height="104" rx="5" fill="#171c22" stroke="#2b3544"/>
+        <text x="144" y="72" fill="#e7ecef" font-family="monospace" font-size="11">Right Half</text>
+        <text x="144" y="92" fill="#9aa5af" font-family="monospace" font-size="10">Fn+⌃+→</text>
+
+        <rect x="266" y="16" width="228" height="148" rx="8" fill="#12161b" stroke="#7c9dff" stroke-width="1.5"/>
+        <text x="278" y="38" fill="#7c9dff" font-family="monospace" font-size="12" font-weight="bold">Desktop 2 (App Space)</text>
+        <rect x="278" y="50" width="204" height="100" rx="5" fill="#171c22" stroke="#7c9dff" stroke-dasharray="4 3"/>
+        <text x="296" y="88" fill="#e7ecef" font-family="monospace" font-size="11">Full Screen App (⌃⌘F)</text>
+        <text x="296" y="110" fill="#9aa5af" font-family="monospace" font-size="10">Switch Spaces: ⌃ + ← / →</text>
+
+        <rect x="516" y="16" width="228" height="148" rx="8" fill="#12161b" stroke="#f9e2af" stroke-width="1.5"/>
+        <text x="528" y="38" fill="#f9e2af" font-family="monospace" font-size="12" font-weight="bold">Mission Control (⌃↑)</text>
+        <rect x="528" y="52" width="92" height="44" rx="4" fill="#171c22" stroke="#2b3544"/>
+        <rect x="634" y="52" width="96" height="44" rx="4" fill="#171c22" stroke="#2b3544"/>
+        <rect x="528" y="106" width="202" height="42" rx="4" fill="#171c22" stroke="#2b3544"/>
+        <text x="538" y="131" fill="#9aa5af" font-family="monospace" font-size="11">App Exposé: ⌃ + ↓</text>
+
+        <rect x="16" y="176" width="728" height="28" rx="6" fill="#171c22" stroke="#262d36"/>
+        <text x="28" y="194" fill="#e7ecef" font-family="monospace" font-size="11">Hide App: ⌘H   |   Hide Others: ⌥⌘H   |   Minimize: ⌘M   |   Cycle Same-App Windows: ⌘`</text>
+      </svg>
+    </div>
+  </article>
+
+  <article class="card">
+    <h2>Hide (<kbd>⌘</kbd>+<kbd>H</kbd>) vs. Minimize (<kbd>⌘</kbd>+<kbd>M</kbd>) vs. Close (<kbd>⌘</kbd>+<kbd>W</kbd>)</h2>
+    <p>One of the most misunderstood parts of macOS window control is the difference between hiding, minimizing, and closing. Pressing <kbd>⌘</kbd> + <kbd>M</kbd> shrinks a single window down into the right side of your Dock—which actually removes it from the <kbd>⌘</kbd> + <kbd>Tab</kbd> app switcher's immediate restore path in many workflows. By contrast, <kbd>⌘</kbd> + <kbd>H</kbd> hides the entire application cleanly without touching your window positions, and pressing <kbd>⌘</kbd> + <kbd>Tab</kbd> brings all of its windows back instantly.</p>
+    <p>When you want laser focus on just one app, press <kbd>⌥ Opt</kbd> + <kbd>⌘</kbd> + <kbd>H</kbd> ("Hide Others"). Every background Slack, Mail, and browser window vanishes in a single frame while your active workspace remains untouched. To cycle among multiple open windows of the <em>same</em> app—such as three Safari windows or two VS Code projects—tap <kbd>⌘</kbd> + <kbd>`</kbd> (the Grave/Tilde key above Tab).</p>
+
+    <h3>Designing a Multi-Space Productivity Architecture</h3>
+    <p>Power users avoid hunting through twelve stacked windows by assigning predictable roles to numbered Spaces. A proven three-Space layout separates communication, deep creation, and reference research:</p>
+    <ul>
+      <li><strong>Space 1 — Communication &amp; Triage:</strong> Mail, Calendar, and Slack tiled side-by-side (<kbd>Fn</kbd> + <kbd>⌃ Ctrl</kbd> + <kbd>←</kbd> / <kbd>→</kbd>). You check this Space deliberately rather than letting badges interrupt deep work.</li>
+      <li><strong>Space 2 — Primary Creation Canvas:</strong> Your code editor, Figma, Keynote, or writing app maximized (<kbd>Fn</kbd> + <kbd>⌃ Ctrl</kbd> + <kbd>F</kbd> for Fill without hiding the menu bar) or split 50/50 with a live browser preview.</li>
+      <li><strong>Space 3 — Terminal, Logs &amp; Documentation:</strong> Terminal windows and API docs grouped together so <kbd>⌃ Ctrl</kbd> + <kbd>→</kbd> flips straight to build output and back in 200 milliseconds.</li>
+    </ul>
+    <p>If you prefer visual selection over blind switching, <kbd>⌃ Ctrl</kbd> + <kbd>↑</kbd> opens Mission Control across every Space, while <kbd>⌃ Ctrl</kbd> + <kbd>↓</kbd> activates <strong>App Exposé</strong>—showing only the open and recently minimized windows of the currently focused application. Even faster, inside the <kbd>⌘</kbd> + <kbd>Tab</kbd> app switcher, you can tap <kbd>Q</kbd> to quit any highlighted app or <kbd>H</kbd> to hide it without ever bringing its windows to the front. Mastering this single-handed app triage keeps your memory footprint lean and your desktop uncluttered all day.</p>
+    <p>For laptop users on a 13-inch or 14-inch MacBook display, pairing <kbd>⌥ Opt</kbd> + <kbd>⌘</kbd> + <kbd>D</kbd> (Dock auto-hide toggle) with Window Tiling reclaims nearly 70 vertical pixels of screen real estate while keeping every window reachable through Spotlight and <kbd>⌘</kbd> + <kbd>Tab</kbd>.</p>
+
+    <h3>Window Management Troubleshooting Table</h3>
+    <table>
+      <thead>
+        <tr><th>Symptom</th><th>Root Cause</th><th>Keyboard Fix</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><kbd>⌘</kbd> + <kbd>Tab</kbd> switches to an app, but no window appears</td><td>The window was minimized to the Dock (<kbd>⌘</kbd> + <kbd>M</kbd>) or closed (<kbd>⌘</kbd> + <kbd>W</kbd>).</td><td>Hold <kbd>⌘</kbd>, tap <kbd>Tab</kbd> to the app, hold <kbd>⌥ Opt</kbd> before releasing <kbd>⌘</kbd> to un-minimize, or press <kbd>⌘</kbd> + <kbd>N</kbd>.</td></tr>
+        <tr><td>Spaces keep reordering themselves randomly</td><td>macOS enables "Automatically rearrange Spaces based on most recent use" by default.</td><td>Open System Settings → Desktop &amp; Dock → Mission Control and disable auto-rearrange so <kbd>⌃</kbd> + <kbd>←</kbd>/<kbd>→</kbd> stays predictable.</td></tr>
+        <tr><td><kbd>⌃ Ctrl</kbd> + <kbd>↑</kbd> / <kbd>↓</kbd> doesn't trigger Mission Control</td><td>Keyboard shortcuts for Mission Control may be disabled or overridden by an IDE.</td><td>Verify shortcuts in System Settings → Keyboard → Keyboard Shortcuts → Mission Control.</td></tr>
+        <tr><td>Closing a window leaves the app running in the Dock</td><td>macOS separates document windows from application processes.</td><td>Use <kbd>⌘</kbd> + <kbd>Q</kbd> to quit the app process completely instead of <kbd>⌘</kbd> + <kbd>W</kbd>.</td></tr>
+      </tbody>
+    </table>
+    <p>Drill these exact window and focus commands in <a href="../games/v2g2-window-wrangling.html">Window Wrangling (V2·G2)</a> or test your reflexes in <a href="../games/desktop-meltdown.html">Desktop Meltdown</a>.</p>
+    <h3>Multi-Monitor &amp; External Display Shortcuts</h3>
+    <p>When you plug a MacBook into an external ultrawide or dual-monitor desk setup, window sprawl multiplies fast. By default, macOS assigns independent Spaces to each display when "Displays have separate Spaces" is enabled in Mission Control settings. Use <kbd>⌃ Ctrl</kbd> + <kbd>←</kbd> and <kbd>⌃ Ctrl</kbd> + <kbd>→</kbd> to switch Spaces on whichever monitor currently holds your mouse cursor, and use native Window Tiling (<kbd>Fn</kbd> + <kbd>⌃ Ctrl</kbd> + Arrow keys) to snap reference docs to the left edge and active editors to the right edge without overlapping.</p>
+    <p>If an app opens off-screen after unplugging an external monitor, press <kbd>⌘</kbd> + <kbd>Tab</kbd> to focus the app, open its Window menu, and choose <em>Tile Window to Left of Screen</em> or <em>Move to Built-in Retina Display</em>. Even faster, <kbd>⌥ Opt</kbd> + <kbd>⌘</kbd> + <kbd>M</kbd> minimizes every window of the active app, letting you reset cluttered desktop layers in one stroke. Combining virtual Spaces with <kbd>⌘</kbd> + <kbd>H</kbd> (Hide) gives you a calm, deterministic workspace regardless of whether you are working on a 13-inch MacBook Air on a plane or a dual-4K studio monitor at your desk.</p>
+    <h3>Stage Manager vs. Classic Spaces: Which Should You Use?</h3>
+    <p>macOS also includes Stage Manager in Control Center, which groups recent apps along the left edge of the screen. For users who prefer single-app focus with quick mouse switching between two or three visual clusters, Stage Manager is convenient. However, keyboard-first developers, writers, and analysts almost always achieve faster context switches with classic Spaces plus native Window Tiling: you never sacrifice horizontal screen width to a thumbnail strip, and <kbd>⌃ Ctrl</kbd> + <kbd>←</kbd> / <kbd>→</kbd> or <kbd>⌘</kbd> + <kbd>Tab</kbd> moves between tasks with zero visual animation lag. If you do enable Stage Manager, you can still use <kbd>⌘</kbd> + <kbd>`</kbd> to cycle windows inside the active stage and <kbd>⇧ Shift</kbd> + click to pull a second window into your current stage.</p>
+  </article>
+
+  <footer>
+    <span>Keyverse&trade; — a Mountain Rock State LLC production</span>
+    <span style="display:flex;gap:1.25rem;flex-wrap:wrap;">
+      <a href="../index.html">Home</a>
+      <a href="../about.html">About</a>
+      <a href="../contact.html">Contact</a>
+      <a href="../privacy.html">Privacy</a>
+      <a href="../terms.html">Terms</a>
+    </span>
+  </footer>
+</main>
+<script src="../js/keyverse-nav.js"></script>
+</body>
+</html>

@@ -29,7 +29,7 @@
       contact: ['SUPPORT', 'Contact Keyverse', 'Send feedback, bug reports, or questions to the Keyverse team.'],
       privacy: ['LEGAL', 'Privacy Policy', 'Read how Keyverse handles local storage, analytics, and account privacy.'],
       terms: ['LEGAL', 'Terms of Service', 'Review the terms of service for playing and using Keyverse.'],
-      login: ['ACCOUNT', 'Sign In / Free Trial', 'Sign in or create a free account to unlock Shortcut DJ Studio and cloud-sync your beats.'],
+      login: ['ACCOUNT', 'Sign In / Cloud Sync', 'Sign in or create a free account to unlock Shortcut DJ Studio and cloud-sync your beats.'],
       account: ['ACCOUNT', 'Account & Stats', 'View your profile, DJ Studio sync status, and multiplayer settings.'],
       'level-btn': ['GAME LEVEL', 'Start Training Level', 'Click to review the shortcuts in this level and begin practicing.'],
       fallback_open: ['OPEN', 'Open ', 'Navigate to ']
@@ -54,7 +54,7 @@
       contact: ['SOPORTE', 'Contacto', 'Envía comentarios, reportes o preguntas al equipo de Keyverse.'],
       privacy: ['LEGAL', 'Política de Privacidad', 'Consulta cómo Keyverse gestiona el almacenamiento local, analítica y privacidad.'],
       terms: ['LEGAL', 'Términos de Servicio', 'Revisa los términos de uso de Keyverse.'],
-      login: ['CUENTA', 'Iniciar Sesión / Prueba Gratis', 'Inicia sesión o crea una cuenta gratis para desbloquear DJ Studio y sincronizar tus ritmos.'],
+      login: ['CUENTA', 'Iniciar Sesión / Cloud Sync', 'Inicia sesión o crea una cuenta gratis para desbloquear DJ Studio y sincronizar tus ritmos.'],
       account: ['CUENTA', 'Cuenta y Estadísticas', 'Consulta tu perfil, sincronización de DJ Studio y ajustes multijugador.'],
       'level-btn': ['NIVEL', 'Iniciar Nivel', 'Haz clic para repasar los atajos de este nivel y comenzar a practicar.'],
       fallback_open: ['ABRIR', 'Abrir ', 'Ir a ']
@@ -75,7 +75,7 @@
       'dj-studio': ['INTERACTIVE AUDIO', 'Shortcut DJ Studio', 'Gawing live na musika ang iyong combo streak—pumili ng genre at i-customize ang 16-step beat grid.'],
       'sound-packs': ['REACTIVE AUDIO', 'Sound Packs', 'Magpalit sa pagitan ng Katana, Anime, Harbor, at Cyber soundscapes na tumutugon sa iyong combo.'],
       guides: ['MGA GABAY', 'Mac Shortcut Guides', 'Mga step-by-step na gabay at cheat sheet para maging bihasa sa macOS.'],
-      login: ['ACCOUNT', 'Mag-sign In / Free Trial', 'Mag-sign in o gumawa ng libreng account para mabuksan ang DJ Studio at i-save ang iyong beats.'],
+      login: ['ACCOUNT', 'Mag-sign In / Cloud Sync', 'Mag-sign in o gumawa ng libreng account para mabuksan ang DJ Studio at i-save ang iyong beats.'],
       'level-btn': ['ANTAS', 'Simulan ang Antas', 'I-click upang tingnan ang mga shortcut at magsimulang magsanay.'],
       fallback_open: ['BUKSAN', 'Buksan ', 'Pumunta sa ']
     },
@@ -156,7 +156,7 @@
       'dj-studio': ['INTERAKTIVES AUDIO', 'Shortcut DJ Studio', 'Verwandle Serien in Live-Musik—wähle ein Genre, gestalte das 16-Step-Raster und verbessere Instrumente.'],
       'sound-packs': ['REAKTIVES AUDIO', 'Sound Packs', 'Wechsle zwischen Katana, Anime, Harbor und Cyber, die auf deine Serie reagieren.'],
       guides: ['ANLEITUNGEN', 'Mac-Kurzbefehl-Guides', 'Interaktive Schritt-für-Schritt-Anleitungen und Spickzettel für macOS.'],
-      login: ['KONTO', 'Anmelden / Gratis-Test', 'Melde dich an, um das DJ Studio freizuschalten und Beats in der Cloud zu speichern.'],
+      login: ['KONTO', 'Anmelden / Cloud-Sync', 'Melde dich an, um das DJ Studio freizuschalten und Beats in der Cloud zu speichern.'],
       'level-btn': ['LEVEL', 'Level starten', 'Klicken, um die Kurzbefehle dieses Levels anzusehen und zu üben.'],
       fallback_open: ['ÖFFNEN', 'Öffnen: ', 'Weiter zu ']
     },
@@ -176,7 +176,7 @@
       'dj-studio': ['AUDIO INTERATTIVO', 'Shortcut DJ Studio', 'Trasforma le serie in musica dal vivo—scegli un genere e personalizza la griglia a 16 step.'],
       'sound-packs': ['AUDIO REATTIVO', 'Pacchetti Audio', 'Scegli tra Katana, Anime, Harbor e Cyber che reagiscono alla tua combo.'],
       guides: ['GUIDE', 'Guide Scorciatoie Mac', 'Guide interattive passo dopo passo e promemoria per macOS.'],
-      login: ['ACCOUNT', 'Accedi / Prova Gratuita', 'Accedi o crea un account gratuito per sbloccare DJ Studio e salvare i tuoi beat.'],
+      login: ['ACCOUNT', 'Accedi / Cloud Sync', 'Accedi o crea un account gratuito per sbloccare DJ Studio e salvare i tuoi beat.'],
       'level-btn': ['LIVELLO', 'Avvia Livello', 'Clicca per rivedere le scorciatoie di questo livello e iniziare.'],
       fallback_open: ['APRI', 'Apri ', 'Vai a ']
     },
@@ -196,7 +196,7 @@
       'dj-studio': ['AUDIO INTERACTIF', 'Shortcut DJ Studio', 'Transformez vos séries en musique live—choisissez un genre et créez votre grille à 16 pas.'],
       'sound-packs': ['AUDIO RÉACTIF', 'Packs Sonores', 'Passez entre Katana, Anime, Harbor et Cyber qui réagissent à votre combo.'],
       guides: ['GUIDES', 'Guides Raccourcis Mac', 'Guides interactifs étape par étape et antisèches pour macOS.'],
-      login: ['COMPTE', 'Connexion / Essai Gratuit', 'Connectez-vous pour débloquer DJ Studio et synchroniser vos rythmes.'],
+      login: ['COMPTE', 'Connexion / Cloud Sync', 'Connectez-vous pour débloquer DJ Studio et synchroniser vos rythmes.'],
       'level-btn': ['NIVEAU', 'Lancer le Niveau', 'Cliquez pour revoir les raccourcis de ce niveau et pratiquer.'],
       fallback_open: ['OUVRIR', 'Ouvrir ', 'Aller à ']
     },
@@ -216,7 +216,7 @@
       'dj-studio': ['INTERAKTIV LYD', 'Shortcut DJ Studio', 'Forvandl serier til livemusik—vælg genre, byg et 16-trins beatgrid og opgrader instrumenter.'],
       'sound-packs': ['REAKTIV LYD', 'Lydpakker', 'Skift mellem Katana, Anime, Harbor og Cyber der reagerer på din combo.'],
       guides: ['GUIDES', 'Mac Genvejsguides', 'Trin-for-trin interaktive guides og snydeark til macOS.'],
-      login: ['KONTO', 'Log ind / Gratis Prøve', 'Log ind for at låse op for DJ Studio og synkronisere dine beats.'],
+      login: ['KONTO', 'Log ind / Cloud Sync', 'Log ind for at låse op for DJ Studio og synkronisere dine beats.'],
       'level-btn': ['NIVEAU', 'Start Niveau', 'Klik for at se genvejene i dette niveau og begynde at øve.'],
       fallback_open: ['ÅBN', 'Åbn ', 'Gå til ']
     }
@@ -248,7 +248,12 @@
     { label: 'Windows to Mac', path: 'guides/windows-to-mac-shortcut-switchers-guide.html' },
     { label: 'Finder & ⌘+K', path: 'guides/macos-finder-and-window-management.html' },
     { label: 'Safari & Browser', path: 'guides/safari-and-browser-productivity-shortcuts.html' },
-    { label: 'Text & Terminal', path: 'guides/text-editing-and-terminal-essentials.html' }
+    { label: 'Text & Terminal', path: 'guides/text-editing-and-terminal-essentials.html' },
+    { label: 'Finder Mastery Deep Dive', path: 'guides/macos-finder-mastery-deep-dive.html' },
+    { label: 'Window Tiling & Spaces', path: 'guides/macos-window-tiling-and-mission-control.html' },
+    { label: 'Spotlight Workflows', path: 'guides/macos-spotlight-search-and-workflows.html' },
+    { label: 'Terminal & Zsh Guide', path: 'guides/macos-terminal-shortcuts-and-zsh-guide.html' },
+    { label: 'Win-to-Mac Playbook', path: 'guides/windows-to-mac-complete-transition-playbook.html' }
   ];
 
   const PACKS = [
@@ -774,7 +779,7 @@
     } else {
       box.innerHTML = `
         <div style="color:#8b949e;margin-bottom:4px;">Sign in to unlock Shortcut DJ Studio &amp; cloud-sync your beats.</div>
-        <a class="kv-acct-cta" data-kv-tip="login" href="${root}login.html?redirect=${currentUrl}">🔑 Sign In / Free Trial</a>
+        <a class="kv-acct-cta" data-kv-tip="login" href="${root}login.html?redirect=${currentUrl}">🔑 Sign In / Cloud Sync</a>
       `;
     }
   }
