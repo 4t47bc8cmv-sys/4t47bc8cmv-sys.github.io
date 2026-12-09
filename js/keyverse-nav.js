@@ -253,7 +253,10 @@
     { label: 'Window Tiling & Spaces', path: 'guides/macos-window-tiling-and-mission-control.html' },
     { label: 'Spotlight Workflows', path: 'guides/macos-spotlight-search-and-workflows.html' },
     { label: 'Terminal & Zsh Guide', path: 'guides/macos-terminal-shortcuts-and-zsh-guide.html' },
-    { label: 'Win-to-Mac Playbook', path: 'guides/windows-to-mac-complete-transition-playbook.html' }
+    { label: 'Win-to-Mac Playbook', path: 'guides/windows-to-mac-complete-transition-playbook.html' },
+    { label: 'Fix Shortcuts Not Working', path: 'guides/fix-macos-shortcuts-not-working.html' },
+    { label: 'Tiling & Stage Manager', path: 'guides/macos-window-tiling-and-stage-manager-shortcuts.html' },
+    { label: 'Screenshot & Recording', path: 'guides/macos-screenshot-and-screen-recording-mastery.html' }
   ];
 
   const PACKS = [

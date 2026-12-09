@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HPCMTG7133"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HPCMTG7133');
+</script>
+<meta charset="UTF-8">
+<meta name="google-adsense-account" content="ca-pub-2120991969522232">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2120991969522232" crossorigin="anonymous"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>macOS Window Tiling &amp; Stage Manager Shortcuts: Side-by-Side Mastery — Keyverse</title>
+<meta name="description" content="Complete reference for macOS Window Tiling shortcuts (Fn+Control+Arrows), Stage Manager grouping, Fill/Center commands, and eliminating window overlap without third-party tools.">
+<link rel="canonical" href="https://keyversegames.com/guides/macos-window-tiling-and-stage-manager-shortcuts.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "macOS Window Tiling & Stage Manager Shortcuts: Side-by-Side Mastery",
+      "description": "Complete reference for macOS Window Tiling shortcuts, Stage Manager grouping, Fill/Center commands, and eliminating window overlap.",
+      "mainEntityOfPage": "https://keyversegames.com/guides/macos-window-tiling-and-stage-manager-shortcuts.html",
+      "datePublished": "2026-12-09",
+      "dateModified": "2026-12-09",
+      "author": { "@type": "Organization", "name": "Mountain Rock State — Keyverse Editorial Team" },
+      "publisher": { "@type": "Organization", "name": "Mountain Rock State LLC", "url": "https://keyversegames.com/" }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What are the built-in macOS Window Tiling keyboard shortcuts?",
+          "acceptedAnswer": { "@type": "Answer", "text": "In macOS Sequoia and later, press Fn + Control + Left/Right/Up/Down Arrow to tile windows to halves, Fn + Control + F to Fill the screen, Fn + Control + C to Center, and Fn + Control + R to return to previous size." }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I group two apps together in Stage Manager?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Hold Shift while clicking a second app thumbnail in the Stage Manager strip (or drag it onto the main stage) to pair both windows in one stage." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+  :root { --bg:#0b0e11; --surface:#12161b; --surface-2:#171c22; --border:#262d36; --divider:#1d232a; --text:#e7ecef; --muted:#9aa5af; --faint:#75828e; --primary:#13f2b0; --accent-2:#7c9dff; --warn:#f9e2af; --font-display:'JetBrains Mono','SF Mono',Menlo,monospace; --font-body:'Inter',-apple-system,BlinkMacSystemFont,sans-serif; }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{min-height:100vh;font-family:var(--font-body);background:var(--bg);color:var(--text);line-height:1.75;}
+  a{color:var(--primary);text-decoration:none;} a:hover{text-decoration:underline;}
+  .wrap{max-width:920px;margin-inline:auto;padding-inline:1.5rem;}
+  .breadcrumbs{font-size:.84rem;color:var(--faint);margin-bottom:1rem;font-family:var(--font-display);}
+  main{padding-block:2rem 4rem;}
+  .kicker{display:inline-block;font-family:var(--font-display);font-size:.78rem;color:var(--primary);background:rgba(19,242,176,.12);border:1px solid rgba(19,242,176,.3);padding:.3rem .85rem;border-radius:9999px;margin-bottom:1rem;}
+  h1{font-family:var(--font-display);font-size:clamp(1.7rem,3vw,2.4rem);line-height:1.22;margin-bottom:1rem;}
+  .lead{color:var(--muted);font-size:1.05rem;max-width:68ch;margin-bottom:1rem;}
+  .byline{font-size:.85rem;color:var(--muted);margin-bottom:2rem;}
+  article.card{background:var(--surface);border:1px solid var(--border);border-radius:1rem;padding:2rem;margin-bottom:1.75rem;}
+  h2{font-family:var(--font-display);font-size:1.3rem;color:var(--primary);margin-bottom:.9rem;}
+  h3{font-family:var(--font-display);font-size:1.05rem;color:var(--text);margin:1.35rem 0 .6rem;}
+  p{color:var(--muted);margin-bottom:1rem;}
+  ul{padding-left:1.35rem;color:var(--muted);margin-bottom:1rem;}
+  li{margin-bottom:.45rem;}
+  kbd{display:inline-block;padding:.12rem .45rem;font-family:var(--font-display);font-size:.8rem;font-weight:700;color:var(--primary);background:var(--surface-2);border:1px solid var(--border);border-radius:5px;}
+  code{font-family:var(--font-display);font-size:.86rem;color:var(--warn);background:var(--surface-2);padding:.1rem .35rem;border-radius:4px;}
+  table{width:100%;border-collapse:collapse;margin:1rem 0;font-size:.92rem;}
+  th,td{text-align:left;padding:.75rem;border-bottom:1px solid var(--divider);color:var(--muted);vertical-align:top;}
+  th{font-family:var(--font-display);color:var(--text);font-size:.8rem;text-transform:uppercase;letter-spacing:.05em;background:var(--surface-2);}
+  .diagram-box{background:#0f141b;border:1px solid var(--border);border-radius:.75rem;padding:1rem;margin:1.25rem 0;overflow-x:auto;}
+  footer{border-top:1px solid var(--divider);padding-block:2rem;color:var(--faint);font-size:.88rem;display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="breadcrumbs"><a href="../index.html">Home</a> / <a href="../index.html#guides">Guides</a> / Window Tiling &amp; Stage Manager</div>
+  <span class="kicker">● Layout &amp; Focus Systems</span>
+  <h1>macOS Window Tiling &amp; Stage Manager Shortcuts: The Complete Layout Playbook</h1>
+  <p class="lead">Dragging window borders by hand is one of the biggest hidden time sinks on macOS. Whether you prefer deterministic grid tiling or Stage Manager's app-group strips, mastering native keyboard layout commands turns your Mac display into an organized cockpit.</p>
+  <div class="byline">By <strong>Mountain Rock State — Keyverse Editorial Team</strong> · Updated December 2026</div>
+
+  <article class="card">
+    <h2>Native Window Tiling Shortcuts (macOS Sequoia &amp; Newer)</h2>
+    <p>Apple's native Window Tiling engine lives inside every app's <strong>Window → Move &amp; Resize</strong> menu and responds globally to <kbd>Fn</kbd> + <kbd>⌃ Ctrl</kbd> combinations. Unlike Full Screen mode (<kbd>⌃ Ctrl</kbd> + <kbd>⌘</kbd> + <kbd>F</kbd>), tiled windows keep your macOS menu bar and Dock accessible while filling exact halves or quarters of your screen.</p>
+    <p>Two options in <strong>System Settings → Desktop &amp; Dock → Windows</strong> determine how clean tiling looks: <em>Tiled windows have margins</em> (adds a subtle 8px breathing gap between panes) and <em>Drag windows to screen edges to tile</em>. If you work strictly from the keyboard, you can turn off edge-drag tiling so accidental mouse drags never resize your windows unexpectedly, while keeping all <kbd>Fn</kbd> + <kbd>⌃ Ctrl</kbd> shortcuts active.</p>
+
+    <div class="diagram-box">
+      <svg viewBox="0 0 760 220" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Annotated Diagram Comparing Native Window Tiling and Stage Manager">
+        <rect x="2" y="2" width="756" height="216" rx="12" fill="#0d1218" stroke="#262d36" stroke-width="2"/>
+        <rect x="16" y="16" width="354" height="188" rx="8" fill="#12161b" stroke="#13f2b0" stroke-width="1.5"/>
+        <text x="28" y="38" fill="#13f2b0" font-family="monospace" font-size="12" font-weight="bold">Native Tiling Grid (Fn + ⌃)</text>
+        <rect x="28" y="50" width="160" height="92" rx="6" fill="#171c22" stroke="#2b3544"/>
+        <text x="40" y="74" fill="#e7ecef" font-family="monospace" font-size="11">Left Half</text>
+        <text x="40" y="94" fill="#13f2b0" font-family="monospace" font-size="11">Fn + ⌃ + ←</text>
+        <rect x="198" y="50" width="160" height="42" rx="6" fill="#171c22" stroke="#2b3544"/>
+        <text x="208" y="75" fill="#9aa5af" font-family="monospace" font-size="10">Top Right Quadrant</text>
+        <rect x="198" y="100" width="160" height="42" rx="6" fill="#171c22" stroke="#2b3544"/>
+        <text x="208" y="125" fill="#9aa5af" font-family="monospace" font-size="10">Bottom Right Quadrant</text>
+        <text x="28" y="168" fill="#e7ecef" font-family="monospace" font-size="11">Fill: Fn+⌃+F  |  Center: Fn+⌃+C</text>
+        <text x="28" y="188" fill="#9aa5af" font-family="monospace" font-size="11">Restore Previous: Fn + ⌃ + R</text>
+
+        <rect x="390" y="16" width="354" height="188" rx="8" fill="#12161b" stroke="#7c9dff" stroke-width="1.5"/>
+        <text x="402" y="38" fill="#7c9dff" font-family="monospace" font-size="12" font-weight="bold">Stage Manager Strip</text>
+        <rect x="402" y="50" width="66" height="40" rx="5" fill="#171c22" stroke="#2b3544"/>
+        <text x="410" y="74" fill="#9aa5af" font-family="monospace" font-size="10">Mail</text>
+        <rect x="402" y="98" width="66" height="40" rx="5" fill="#171c22" stroke="#2b3544"/>
+        <text x="410" y="122" fill="#9aa5af" font-family="monospace" font-size="10">Notes</text>
+        <rect x="480" y="50" width="250" height="106" rx="6" fill="#171c22" stroke="#7c9dff"/>
+        <text x="496" y="78" fill="#e7ecef" font-family="monospace" font-size="11">Active Stage Group</text>
+        <text x="496" y="100" fill="#7c9dff" font-family="monospace" font-size="10">⇧ + Click strip item</text>
+        <text x="496" y="118" fill="#9aa5af" font-family="monospace" font-size="10">to pair 2+ apps together</text>
+        <text x="402" y="182" fill="#9aa5af" font-family="monospace" font-size="11">Same-App Cycle: ⌘ + `   |   Hide: ⌘ + H</text>
+      </svg>
+    </div>
+  </article>
+
+  <article class="card">
+    <h2>Complete Window Tiling vs. Stage Manager Command Table</h2>
+    <table>
+      <thead>
+        <tr><th>Action</th><th>Shortcut / Gesture</th><th>Best Use Case</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Tile Left / Right Half</td><td><kbd>Fn</kbd> + <kbd>⌃ Ctrl</kbd> + <kbd>←</kbd> / <kbd>→</kbd></td><td>Comparing code beside a browser, or writing from a PDF reference.</td></tr>
+        <tr><td>Tile Top / Bottom Half</td><td><kbd>Fn</kbd> + <kbd>⌃ Ctrl</kbd> + <kbd>↑</kbd> / <kbd>↓</kbd></td><td>Stacking Terminal logs below a browser or editor on tall monitors.</td></tr>
+        <tr><td>Fill Available Workspace</td><td><kbd>Fn</kbd> + <kbd>⌃ Ctrl</kbd> + <kbd>F</kbd></td><td>Full focus without spawning a separate Full Screen Space.</td></tr>
+        <tr><td>Center Window</td><td><kbd>Fn</kbd> + <kbd>⌃ Ctrl</kbd> + <kbd>C</kbd></td><td>Cleanly centering Notes, Messages, or dialog-sized tools.</td></tr>
+        <tr><td>Restore Previous Size</td><td><kbd>Fn</kbd> + <kbd>⌃ Ctrl</kbd> + <kbd>R</kbd></td><td>Undoing a tile snap immediately back to floating dimensions.</td></tr>
+        <tr><td>Arrange Left &amp; Right Pair</td><td><kbd>Fn</kbd> + <kbd>⌃ Ctrl</kbd> + <kbd>⇧ Shift</kbd> + <kbd>←</kbd> / <kbd>→</kbd></td><td>Snapping your two most recent windows into a 50/50 split simultaneously.</td></tr>
+      </tbody>
+    </table>
+
+    <h3>When to Pair Stage Manager with Keyboard Shortcuts</h3>
+    <p>Stage Manager excels when your work revolves around distinct multi-app contexts—for example, pairing Safari + Notes for research in Stage 1, and Xcode + Simulator in Stage 2. Even inside Stage Manager, your keyboard remains faster than the thumbnail strip: use <kbd>⌘</kbd> + <kbd>Tab</kbd> to switch stages by app name, <kbd>⌘</kbd> + <kbd>`</kbd> to cycle windows inside the current stage, and <kbd>⌘</kbd> + <kbd>H</kbd> to push an entire stage back into the left strip cleanly.</p>
+    <p>If you want to customize any Window Tiling shortcut (for instance, binding Left Half to <kbd>⌥ Opt</kbd> + <kbd>⌘</kbd> + <kbd>←</kbd> so you don't need <kbd>Fn</kbd>), open <strong>System Settings → Keyboard → Keyboard Shortcuts → App Shortcuts</strong>, add a new shortcut targeting <em>All Applications</em>, and enter the exact menu name from the Window menu (such as <code>Left</code> or <code>Fill</code>).</p>
+    <p>Build automatic window-control muscle memory in <a href="../games/v2g2-window-wrangling.html">Window Wrangling (V2·G2)</a> and <a href="../games/desktop-meltdown.html">Desktop Meltdown</a>.</p>
+    <h3>Designing a Zero-Overlap Multi-Display Workflow</h3>
+    <p>On a single 14-inch MacBook Pro screen, half-screen tiling (<kbd>Fn</kbd> + <kbd>⌃ Ctrl</kbd> + <kbd>←</kbd> / <kbd>→</kbd>) gives you a clean 50/50 split without hiding the top menu bar. When you connect an external 27-inch or ultrawide monitor, combining <strong>Window Tiling</strong> with <strong>Virtual Spaces</strong> eliminates window hunting completely. Open Mission Control (<kbd>⌃ Ctrl</kbd> + <kbd>↑</kbd>), hover near the top edge of the screen, and click <strong>+</strong> to create three dedicated desktops: Space 1 for email and team chat, Space 2 for your primary editor and live preview, and Space 3 for Terminal logs and reference documentation.</p>
+    <p>Because each Space remembers its tiled geometry, you can jump between contexts in under 200 milliseconds using <kbd>⌃ Ctrl</kbd> + <kbd>←</kbd> and <kbd>⌃ Ctrl</kbd> + <kbd>→</kbd>. If you ever need to move a window from Space 1 to Space 2 without opening Mission Control, click and hold the window's title bar and tap <kbd>⌃ Ctrl</kbd> + <kbd>→</kbd>—the window rides along with you straight into the adjacent Space.</p>
+    <h3>Stage Manager Shortcuts &amp; Troubleshooting Tips</h3>
+    <ul>
+      <li><strong>Toggle Stage Manager Quickly:</strong> Bind a custom shortcut in <strong>System Settings → Keyboard → Keyboard Shortcuts → Mission Control</strong> or toggle it from Control Center in the menu bar.</li>
+      <li><strong>Pull a Second App into Your Stage:</strong> Hold <kbd>⇧ Shift</kbd> and click any app thumbnail in the left Stage Manager strip to pair it side-by-side with your active window.</li>
+      <li><strong>Remove an App from a Paired Stage:</strong> Minimize (<kbd>⌘</kbd> + <kbd>M</kbd>) or hide (<kbd>⌘</kbd> + <kbd>H</kbd>) just the secondary window—macOS returns it cleanly to the strip without closing your documents.</li>
+      <li><strong>Keep Desktop Icons Accessible:</strong> In System Settings → Desktop &amp; Dock → Stage Manager, uncheck <em>Show items on Desktop</em> only if you prefer a distraction-free canvas; pressing <kbd>Fn</kbd> + <kbd>F11</kbd> (or <kbd>⌘</kbd> + Mission Control) still reveals the Desktop anytime.</li>
+    </ul>
+    <p>Finally, if you notice Stage Manager's left thumbnail strip consuming too much horizontal space on smaller displays, remember that toggling <em>Recent applications</em> off in Stage Manager settings hides the strip until you move your pointer to the left edge—giving you 100% full-width tiling while keeping app groups one hover away. Pair that with <kbd>⌘</kbd> + <kbd>Tab</kbd> and <kbd>⌘</kbd> + <kbd>`</kbd> and your hands rarely touch the trackpad.</p>
+  </article>
+
+  <footer>
+    <span>Keyverse&trade; — a Mountain Rock State LLC production</span>
+    <span style="display:flex;gap:1.25rem;flex-wrap:wrap;">
+      <a href="../index.html">Home</a>
+      <a href="../about.html">About</a>
+      <a href="../contact.html">Contact</a>
+      <a href="../privacy.html">Privacy</a>
+      <a href="../terms.html">Terms</a>
+    </span>
+  </footer>
+</main>
+<script src="../js/keyverse-nav.js"></script>
+</body>
+</html>

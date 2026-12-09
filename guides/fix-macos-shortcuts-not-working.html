@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HPCMTG7133"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HPCMTG7133');
+</script>
+<meta charset="UTF-8">
+<meta name="google-adsense-account" content="ca-pub-2120991969522232">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2120991969522232" crossorigin="anonymous"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How to Fix Mac Keyboard Shortcuts Not Working (macOS Troubleshooting Guide) — Keyverse</title>
+<meta name="description" content="Step-by-step troubleshooting guide when macOS keyboard shortcuts stop working: fix Command+Space conflicts, F-keys, Secure Input locks, Modifier Key swaps, and Mission Control.">
+<link rel="canonical" href="https://keyversegames.com/guides/fix-macos-shortcuts-not-working.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "How to Fix Mac Keyboard Shortcuts Not Working (macOS Troubleshooting Guide)",
+      "description": "Step-by-step troubleshooting guide when macOS keyboard shortcuts stop working: fix Command+Space conflicts, F-keys, Secure Input locks, and Modifier Key swaps.",
+      "mainEntityOfPage": "https://keyversegames.com/guides/fix-macos-shortcuts-not-working.html",
+      "datePublished": "2026-12-09",
+      "dateModified": "2026-12-09",
+      "author": { "@type": "Organization", "name": "Mountain Rock State — Keyverse Editorial Team" },
+      "publisher": { "@type": "Organization", "name": "Mountain Rock State LLC", "url": "https://keyversegames.com/" }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Why did Command + Space stop opening Spotlight on my Mac?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Usually Input Source switching or Siri/Dictation took over Command+Space, or the Spotlight metadata daemon (mds) stalled. Open System Settings > Keyboard > Keyboard Shortcuts > Input Sources and Spotlight to resolve the conflict." }
+        },
+        {
+          "@type": "Question",
+          "name": "Why do my Mac screenshot shortcuts (Shift + Command + 4) do nothing?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Either the Screenshots checkboxes are disabled in System Settings > Keyboard > Keyboard Shortcuts > Screenshots, or a password manager/terminal has Secure Keyboard Entry enabled." }
+        },
+        {
+          "@type": "Question",
+          "name": "Why do F1 through F12 not trigger macOS shortcuts?",
+          "acceptedAnswer": { "@type": "Answer", "text": "By default, MacBook F-keys control brightness and volume unless you hold Fn, or toggle 'Use F1, F2, etc. keys as standard function keys' in System Settings > Keyboard." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+  :root { --bg:#0b0e11; --surface:#12161b; --surface-2:#171c22; --border:#262d36; --divider:#1d232a; --text:#e7ecef; --muted:#9aa5af; --faint:#75828e; --primary:#13f2b0; --accent-2:#7c9dff; --warn:#f9e2af; --font-display:'JetBrains Mono','SF Mono',Menlo,monospace; --font-body:'Inter',-apple-system,BlinkMacSystemFont,sans-serif; }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{min-height:100vh;font-family:var(--font-body);background:var(--bg);color:var(--text);line-height:1.75;}
+  a{color:var(--primary);text-decoration:none;} a:hover{text-decoration:underline;}
+  .wrap{max-width:920px;margin-inline:auto;padding-inline:1.5rem;}
+  .breadcrumbs{font-size:.84rem;color:var(--faint);margin-bottom:1rem;font-family:var(--font-display);}
+  main{padding-block:2rem 4rem;}
+  .kicker{display:inline-block;font-family:var(--font-display);font-size:.78rem;color:var(--primary);background:rgba(19,242,176,.12);border:1px solid rgba(19,242,176,.3);padding:.3rem .85rem;border-radius:9999px;margin-bottom:1rem;}
+  h1{font-family:var(--font-display);font-size:clamp(1.7rem,3vw,2.4rem);line-height:1.22;margin-bottom:1rem;}
+  .lead{color:var(--muted);font-size:1.05rem;max-width:68ch;margin-bottom:1rem;}
+  .byline{font-size:.85rem;color:var(--muted);margin-bottom:2rem;}
+  article.card{background:var(--surface);border:1px solid var(--border);border-radius:1rem;padding:2rem;margin-bottom:1.75rem;}
+  h2{font-family:var(--font-display);font-size:1.3rem;color:var(--primary);margin-bottom:.9rem;}
+  h3{font-family:var(--font-display);font-size:1.05rem;color:var(--text);margin:1.35rem 0 .6rem;}
+  p{color:var(--muted);margin-bottom:1rem;}
+  ul,ol{padding-left:1.35rem;color:var(--muted);margin-bottom:1rem;}
+  li{margin-bottom:.45rem;}
+  kbd{display:inline-block;padding:.12rem .45rem;font-family:var(--font-display);font-size:.8rem;font-weight:700;color:var(--primary);background:var(--surface-2);border:1px solid var(--border);border-radius:5px;}
+  code{font-family:var(--font-display);font-size:.86rem;color:var(--warn);background:var(--surface-2);padding:.1rem .35rem;border-radius:4px;}
+  table{width:100%;border-collapse:collapse;margin:1rem 0;font-size:.92rem;}
+  th,td{text-align:left;padding:.75rem;border-bottom:1px solid var(--divider);color:var(--muted);vertical-align:top;}
+  th{font-family:var(--font-display);color:var(--text);font-size:.8rem;text-transform:uppercase;letter-spacing:.05em;background:var(--surface-2);}
+  .diagram-box{background:#0f141b;border:1px solid var(--border);border-radius:.75rem;padding:1rem;margin:1.25rem 0;overflow-x:auto;}
+  .alert{background:rgba(249,226,175,.07);border-left:3px solid var(--warn);padding:1rem 1.25rem;border-radius:0 .5rem .5rem 0;margin:1.25rem 0;}
+  footer{border-top:1px solid var(--divider);padding-block:2rem;color:var(--faint);font-size:.88rem;display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="breadcrumbs"><a href="../index.html">Home</a> / <a href="../index.html#guides">Guides</a> / Fix Mac Shortcuts Not Working</div>
+  <span class="kicker">● Troubleshooting &amp; Diagnostics</span>
+  <h1>How to Fix Mac Keyboard Shortcuts Not Working (Complete macOS Diagnostic Guide)</h1>
+  <p class="lead">Nothing breaks workflow momentum faster than pressing Command + Space, Shift + Command + 4, or Control + Up Arrow and getting zero response. In nearly every case, macOS has not broken—another system layer is intercepting or remapping your keystroke before the target app receives it.</p>
+  <div class="byline">By <strong>Mountain Rock State — Keyverse Editorial Team</strong> · Updated December 2026</div>
+
+  <article class="card">
+    <h2>The macOS Keystroke Pipeline: Where Shortcuts Get Blocked</h2>
+    <p>To fix a non-responsive shortcut in under two minutes, it helps to see the exact order in which macOS evaluates a key combination. When you press a shortcut on an Apple Silicon or Intel Mac, the event travels through five layers: physical hardware/USB modifier mapping, Secure Keyboard Entry locks, global System Settings bindings (Spotlight, Screenshots, Input Sources, Mission Control), third-party menu bar utilities (window managers, clipboard managers, remote desktop clients), and finally the active application itself.</p>
+    <p>Whenever two layers claim the same shortcut, the higher-priority layer silently swallows the event. That is why a yellow warning triangle appears in System Settings → Keyboard → Keyboard Shortcuts when two actions share a binding—and why an app like Terminal or 1Password with Secure Input enabled can temporarily block global hotkeys across your entire Mac.</p>
+
+    <div class="diagram-box">
+      <svg viewBox="0 0 760 220" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Annotated macOS Keystroke Pipeline and Conflict Diagnostic Diagram">
+        <rect x="2" y="2" width="756" height="216" rx="12" fill="#0d1218" stroke="#262d36" stroke-width="2"/>
+        <text x="20" y="28" fill="#13f2b0" font-family="monospace" font-size="12" font-weight="bold">macOS Keystroke Pipeline (Where Shortcuts Fail)</text>
+
+        <rect x="18" y="46" width="160" height="82" rx="8" fill="#171c22" stroke="#2b3544"/>
+        <text x="28" y="68" fill="#e7ecef" font-family="monospace" font-size="11" font-weight="bold">1. Modifier Map</text>
+        <text x="28" y="88" fill="#9aa5af" font-family="monospace" font-size="10">PC keyboard swaps</text>
+        <text x="28" y="104" fill="#9aa5af" font-family="monospace" font-size="10">Win/Alt vs ⌥/⌘</text>
+        <text x="28" y="120" fill="#13f2b0" font-family="monospace" font-size="10">Check Modifier Keys</text>
+
+        <rect x="198" y="46" width="166" height="82" rx="8" fill="#171c22" stroke="#f9e2af"/>
+        <text x="208" y="68" fill="#f9e2af" font-family="monospace" font-size="11" font-weight="bold">2. Secure Input</text>
+        <text x="208" y="88" fill="#9aa5af" font-family="monospace" font-size="10">Terminal / Password</text>
+        <text x="208" y="104" fill="#9aa5af" font-family="monospace" font-size="10">fields lock global</text>
+        <text x="208" y="120" fill="#f9e2af" font-family="monospace" font-size="10">hotkeys system-wide</text>
+
+        <rect x="384" y="46" width="174" height="82" rx="8" fill="#171c22" stroke="#7c9dff"/>
+        <text x="394" y="68" fill="#7c9dff" font-family="monospace" font-size="11" font-weight="bold">3. System Settings</text>
+        <text x="394" y="88" fill="#9aa5af" font-family="monospace" font-size="10">Spotlight, Input,</text>
+        <text x="394" y="104" fill="#9aa5af" font-family="monospace" font-size="10">Screenshots, Spaces</text>
+        <text x="394" y="120" fill="#7c9dff" font-family="monospace" font-size="10">⚠ Conflict Badges</text>
+
+        <rect x="578" y="46" width="164" height="82" rx="8" fill="#171c22" stroke="#13f2b0"/>
+        <text x="588" y="68" fill="#13f2b0" font-family="monospace" font-size="11" font-weight="bold">4. Active App</text>
+        <text x="588" y="88" fill="#9aa5af" font-family="monospace" font-size="10">App Shortcuts /</text>
+        <text x="588" y="104" fill="#9aa5af" font-family="monospace" font-size="10">Browser / VM grabs</text>
+        <text x="588" y="120" fill="#13f2b0" font-family="monospace" font-size="10">⌘W / ⌘Q / ⌘Space</text>
+
+        <rect x="18" y="148" width="724" height="52" rx="8" fill="#12161b" stroke="#262d36"/>
+        <text x="30" y="170" fill="#e7ecef" font-family="monospace" font-size="11">Quick Terminal Check for Stuck Secure Input:</text>
+        <text x="30" y="189" fill="#13f2b0" font-family="monospace" font-size="11">ioreg -l -w 0 | grep SecureInput   (If non-empty, lock/unlock screen with ⌃⌘Q or quit the locking app)</text>
+      </svg>
+    </div>
+  </article>
+
+  <article class="card">
+    <h2>7 Most Common Causes &amp; Exact Fixes</h2>
+    <h3>1. Spotlight (<kbd>⌘</kbd>+<kbd>Space</kbd>) Switches Keyboard Language Instead</h3>
+    <p>If pressing <kbd>⌘</kbd> + <kbd>Space</kbd> pops up a language flag or does nothing, macOS Input Sources or an older Migration Assistant profile assigned <kbd>⌘</kbd> + <kbd>Space</kbd> to "Select the previous input source." Open <strong>System Settings → Keyboard → Keyboard Shortcuts</strong>, select <strong>Input Sources</strong> on the left, and either uncheck it or rebind it to <kbd>⌃ Ctrl</kbd> + <kbd>Space</kbd>. Then click <strong>Spotlight</strong> in the same sidebar and confirm "Show Spotlight search" is checked and bound to <kbd>⌘</kbd> + <kbd>Space</kbd>.</p>
+
+    <h3>2. Screenshot Shortcuts (<kbd>⇧</kbd>+<kbd>⌘</kbd>+<kbd>3</kbd> / <kbd>4</kbd> / <kbd>5</kbd>) Do Nothing</h3>
+    <p>First check <strong>System Settings → Keyboard → Keyboard Shortcuts → Screenshots</strong> and verify every checkbox is enabled (or click <em>Restore Defaults</em>). Second, check whether Dropbox, OneDrive, or CleanShot X intercepted your screenshot keys during installation. Third, if you see no file on your Desktop after taking a screenshot, press <kbd>⇧ Shift</kbd> + <kbd>⌘</kbd> + <kbd>5</kbd> → <em>Options</em> and verify the Save To destination is set to Desktop or Clipboard rather than an unmounted external drive.</p>
+
+    <h3>3. Function Keys (<kbd>F1</kbd>–<kbd>F12</kbd>) Only Change Brightness or Volume</h3>
+    <p>On MacBook keyboards, the top row defaults to hardware media controls (brightness, Mission Control, dictation, volume). To send standard <kbd>F1</kbd>–<kbd>F12</kbd> shortcuts to apps, spreadsheets, or IDEs, either hold the <kbd>Fn / 🌐</kbd> key while pressing the F-key, or enable <strong>Use F1, F2, etc. keys as standard function keys</strong> inside <strong>System Settings → Keyboard → Keyboard Shortcuts → Function Keys</strong>.</p>
+
+    <h3>4. External Windows Keyboard Has Command and Option Swapped</h3>
+    <p>Standard PC keyboards place <code>Alt</code> next to the Spacebar and <code>Windows</code> to its left—the exact reverse of an Apple keyboard. If <kbd>⌘</kbd> + <kbd>C</kbd> or <kbd>⌘</kbd> + <kbd>W</kbd> feels misaligned on an external USB or Bluetooth keyboard, open <strong>System Settings → Keyboard → Keyboard Shortcuts → Modifier Keys</strong>, pick your external keyboard from the dropdown, and swap <em>Option Key</em> and <em>Command Key</em>.</p>
+
+    <div class="alert">
+      <strong>Hidden Culprit — Secure Keyboard Entry:</strong> If global shortcuts (like Alfred, Raycast, BetterTouchTool, or <kbd>⌘</kbd>+<kbd>Space</kbd>) suddenly stop working across all apps, an app with a password prompt—or Terminal with <em>Secure Keyboard Entry</em> enabled—may be holding a system-wide Secure Input lock. Uncheck <strong>Terminal → Secure Keyboard Entry</strong>, or tap <kbd>⌃ Ctrl</kbd> + <kbd>⌘</kbd> + <kbd>Q</kbd> to lock and unlock your Mac screen, which forces macOS to reset the input state.
+    </div>
+
+    <h3>5. Mission Control (<kbd>⌃</kbd>+<kbd>↑</kbd>/<kbd>↓</kbd>) or App Exposé Stopped Responding</h3>
+    <p>If <kbd>⌃ Ctrl</kbd> + <kbd>↑</kbd> stops opening Mission Control, either the shortcut was disabled in <strong>System Settings → Keyboard → Keyboard Shortcuts → Mission Control</strong>, or the <code>Dock</code> process hung. Open Terminal and run <code>killall Dock</code> (safe and instantaneous) to restart Mission Control, Spaces, and the Dock in one second.</p>
+  </article>
+
+  <article class="card">
+    <h2>macOS Shortcut Diagnostic Table</h2>
+    <table>
+      <thead>
+        <tr><th>Symptom</th><th>Likely Culprit</th><th>Fastest Resolution</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>No shortcuts work inside a remote desktop / VM window</td><td>Parallels, VMware, or Microsoft Remote Desktop captures modifier keys.</td><td>Toggle mouse/keyboard grab release (often <kbd>⌃ Ctrl</kbd> + <kbd>⌥ Opt</kbd>) or adjust VM keyboard mapping preferences.</td></tr>
+        <tr><td>A custom app shortcut in System Settings never triggers</td><td>Exact menu item capitalization or ellipsis (<code>…</code> vs <code>...</code>) mismatch.</td><td>Copy the menu title character-for-character from the app's top menu bar, including <code>…</code> (<kbd>⌥ Opt</kbd> + <kbd>;</kbd>).</td></tr>
+        <tr><td><kbd>⌘</kbd> + <kbd>Tab</kbd> skips an app's minimized window</td><td>The window was minimized (<kbd>⌘</kbd> + <kbd>M</kbd>) instead of hidden (<kbd>⌘</kbd> + <kbd>H</kbd>).</td><td>Hold <kbd>⌘</kbd>, tap <kbd>Tab</kbd> to the app, then hold <kbd>⌥ Opt</kbd> before releasing <kbd>⌘</kbd> to un-minimize.</td></tr>
+        <tr><td>Mouse keys or Slow Keys make typing feel delayed</td><td>Accessibility keyboard accommodations were accidentally toggled on.</td><td>Open System Settings → Accessibility → Keyboard and turn off <em>Slow Keys</em> and <em>Sticky Keys</em>.</td></tr>
+      </tbody>
+    </table>
+    <p>Once your keyboard shortcuts are firing cleanly again, test your reaction speed in <a href="../games/v1g1-first-steps.html">First Steps on Mac</a> or <a href="../games/desktop-meltdown.html">Desktop Meltdown</a>.</p>
+    <h3>6. Browser-Intercepted Shortcuts (<kbd>⌘</kbd>+<kbd>W</kbd>, <kbd>⌘</kbd>+<kbd>Q</kbd>, <kbd>⌘</kbd>+<kbd>T</kbd>)</h3>
+    <p>If you are training shortcuts inside a web browser—or using browser-based IDEs like VS Code Web, Figma, or Google Docs—remember that Safari, Chrome, and Firefox reserve critical tab-management keys at the browser process level. Pressing <kbd>⌘</kbd> + <kbd>W</kbd> closes the active browser tab, <kbd>⌘</kbd> + <kbd>Q</kbd> quits the entire browser, and <kbd>⌘</kbd> + <kbd>N</kbd> opens a new browser window before any webpage JavaScript can intercept it.</p>
+    <p>To prevent accidental tab closures while practicing or working in web apps, either install the web app as a standalone Dock web app (<strong>Safari → File → Add to Dock</strong>) or use the <kbd>⌥ Option</kbd> / browser-safe fallback toggles provided in interactive trainers like Keyverse. Finally, if a Bluetooth keyboard wakes up from sleep with sluggish or missed modifier keys, toggle Bluetooth off and back on from Control Center or reconnect via USB-C for five seconds to re-negotiate the HID descriptor cleanly.</p>
+    <h3>7. Resetting Corrupted Keyboard Preferences Safely</h3>
+    <p>In rare cases after a major macOS upgrade, a corrupted <code>com.apple.symbolichotkeys.plist</code> file can cause Spotlight or Screenshot bindings to revert on every reboot. Rather than wiping your whole Mac, open <strong>System Settings → Keyboard → Keyboard Shortcuts</strong> and click <em>Restore Defaults</em> on the affected category, then reboot once so <code>cfprefsd</code> flushes the clean plist to disk. Within sixty seconds, every native macOS shortcut returns to factory reliability.</p>
+  </article>
+
+  <footer>
+    <span>Keyverse&trade; — a Mountain Rock State LLC production</span>
+    <span style="display:flex;gap:1.25rem;flex-wrap:wrap;">
+      <a href="../index.html">Home</a>
+      <a href="../about.html">About</a>
+      <a href="../contact.html">Contact</a>
+      <a href="../privacy.html">Privacy</a>
+      <a href="../terms.html">Terms</a>
+    </span>
+  </footer>
+</main>
+<script src="../js/keyverse-nav.js"></script>
+</body>
+</html>

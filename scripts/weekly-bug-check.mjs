@@ -47,16 +47,15 @@ for (const jf of jsFiles) {
 const htmlFiles = walk(ROOT, new Set(['.html'])).sort();
 const contentPages = new Set([
   'index.html',
-  'about.html',
-  'privacy.html',
-  'terms.html'
+  'about.html'
 ]);
 const loginPages = new Set(['login.html', 'multiplayer/login.html']);
 
 for (const hf of htmlFiles) {
   const r = rel(hf);
   const html = fs.readFileSync(hf, 'utf8');
-  const isContent = contentPages.has(r) || r.startsWith('games/') || r.startsWith('guides/');
+  const isEditorialAdPage = contentPages.has(r) || r.startsWith('guides/');
+  const isPublicPage = isEditorialAdPage || r.startsWith('games/') || r === 'contact.html' || r === 'privacy.html' || r === 'terms.html';
   const isLogin = loginPages.has(r);
 
   // Inline <script> syntax check
@@ -103,13 +102,17 @@ for (const hf of htmlFiles) {
   }
 
   // c) GA & AdSense checks
-  if (isContent) {
+  if (isPublicPage) {
     if (!html.includes(GA_ID)) {
       criticalErrors.push(`Missing Google Analytics (${GA_ID}) in ${r}`);
     }
+  }
+  if (isEditorialAdPage) {
     if (!html.includes('adsbygoogle')) {
       criticalErrors.push(`Missing AdSense tag (adsbygoogle) in ${r}`);
     }
+  } else if (!isLogin && html.includes('adsbygoogle')) {
+    criticalErrors.push(`AdSense tag should not be on non-editorial page: ${r}`);
   }
   if (isLogin) {
     if (html.includes('adsbygoogle')) {
