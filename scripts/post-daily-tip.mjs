@@ -215,8 +215,11 @@ function getDayOfYear(date = new Date()) {
   return Math.floor(diff / oneDay) + 1;
 }
 
-function buildPostText(tip, targetUrl) {
-  return `💡 Mac Shortcut of the Day: ${tip.title}\n\nKeys: ${tip.keys}\n\n${tip.desc}\n\n🎮 Practice and build muscle memory for Mac shortcuts:\n${targetUrl}`;
+function buildPostText(tip, targetUrl, dailySpeedrunUrl) {
+  const speedrunLine = dailySpeedrunUrl
+    ? `\n\n⚡ Today's Daily Speedrun is live — beat the Magic Mouse → ${dailySpeedrunUrl}`
+    : '';
+  return `💡 Mac Shortcut of the Day: ${tip.title}\n\nKeys: ${tip.keys}\n\n${tip.desc}\n\n🎮 Practice and build muscle memory for Mac shortcuts:\n${targetUrl}${speedrunLine}`;
 }
 
 function buildInstagramCaption(tip, targetUrl, dayOfYear) {
@@ -242,17 +245,21 @@ function escapeHtml(text) {
     .replace(/>/g, '&gt;');
 }
 
-async function postToDiscord(tip, targetUrl, dayOfYear) {
+async function postToDiscord(tip, targetUrl, dayOfYear, dailySpeedrunUrl) {
   const webhookUrl = (process.env.DISCORD_WEBHOOK_URL || 'https://discord.com/api/webhooks/1562218378213589095/6V18U91OyAirDk38bipavCB0QATYQT87ilDO3rko-WF02KizDz43pCiyeCljWJrRLfQ1').trim();
   if (!webhookUrl) {
     console.log('[Discord] Notice: DISCORD_WEBHOOK_URL secret not configured. Skipping Discord post.');
     return;
   }
 
+  const speedrunCta = dailySpeedrunUrl
+    ? `\n⚡ Today's Daily Speedrun is live — beat the Magic Mouse → <${dailySpeedrunUrl}>`
+    : '';
+
   const payload = {
     username: 'Keyverse Daily Mac Tip',
     avatar_url: 'https://keyversegames.com/favicon.ico',
-    content: `💡 **Mac Shortcut Tip of the Day** (Day ${dayOfYear})\n\n**${tip.title}** — \`${tip.keys}\`\n${tip.desc}\n\n👉 Train your Mac keyboard muscle memory: <${targetUrl}>`,
+    content: `💡 **Mac Shortcut Tip of the Day** (Day ${dayOfYear})\n\n**${tip.title}** — \`${tip.keys}\`\n${tip.desc}\n\n👉 Train your Mac keyboard muscle memory: <${targetUrl}>${speedrunCta}`,
     embeds: [
       {
         title: `Mac Shortcut: ${tip.title}`,
@@ -612,9 +619,10 @@ async function main() {
   };
 
   const trackedUrl = `https://keyversegames.com/?utm_source=social_auto&utm_medium=daily_tip&utm_campaign=tip_${dayOfYear}`;
+  const dailySpeedrunUrl = `https://keyversegames.com/games/daily-speedrun.html?utm_source=social_auto&utm_medium=daily_tip&utm_campaign=tip_${dayOfYear}`;
   const targetUrl = trackedUrl;
   const imageUrl = `https://keyversegames.com/social-cards/tip-${tipIndex + 1}.png`;
-  const postText = buildPostText(todayTip, trackedUrl);
+  const postText = buildPostText(todayTip, trackedUrl, dailySpeedrunUrl);
   const instagramCaption = buildInstagramCaption(todayTip, trackedUrl, dayOfYear);
 
   console.log(`========================================`);
@@ -623,12 +631,13 @@ async function main() {
   console.log(`Day of Year: ${dayOfYear}`);
   console.log(`Tip #${tipIndex + 1}/${MAC_SHORTCUT_TIPS.length}: ${todayTip.title} (${todayTip.shortcut})`);
   console.log(`Target URL: ${trackedUrl}`);
+  console.log(`Daily Speedrun URL: ${dailySpeedrunUrl}`);
   console.log(`Instagram Card URL: ${imageUrl}`);
   console.log(`========================================\n`);
 
   // Execute posts in parallel across all supported platforms
   await Promise.allSettled([
-    postToDiscord(todayTip, trackedUrl, dayOfYear),
+    postToDiscord(todayTip, trackedUrl, dayOfYear, dailySpeedrunUrl),
     postToBluesky(todayTip, trackedUrl, postText),
     postToMastodon(postText),
     postToTelegram(todayTip, trackedUrl, dayOfYear),
