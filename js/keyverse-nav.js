@@ -397,6 +397,7 @@
         gap: 10px;
       }
       .kv-explore-btn,
+      #kv-nav-streak-pill,
       #kv-topbar-right #lang-switch-btn,
       #kv-topbar-right #lang-trigger {
         position: static !important;
@@ -896,6 +897,20 @@
       toggleMenu();
     });
     left.appendChild(trigger);
+
+    const streakPill = document.createElement('span');
+    streakPill.id = 'kv-nav-streak-pill';
+    streakPill.style.cssText = 'cursor:default;color:#f9e2af !important;border-color:rgba(249,226,175,0.35) !important;';
+    try {
+      const s = JSON.parse(localStorage.getItem('keyverse_daily_streak_v1') || '{}');
+      const today = new Date().toISOString().slice(0, 10);
+      const yest = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
+      const cnt = (s.lastDate === today || s.lastDate === yest) ? (Number(s.count) || 0) : 0;
+      streakPill.textContent = '🔥 ' + cnt + '-Day Streak';
+    } catch (_) {
+      streakPill.textContent = '🔥 0-Day Streak';
+    }
+    left.appendChild(streakPill);
 
     const right = document.createElement('div');
     right.id = 'kv-topbar-right';
