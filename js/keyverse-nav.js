@@ -10,6 +10,7 @@
 
   const I18N_TIPS = {
     en: {
+      'daily-speedrun': ['DAILY CHALLENGE', 'Daily 15-Shortcut Speedrun', 'Wordle-style global daily Mac sprint! Race today’s date-seeded 15-shortcut sequence against the Magic Mouse and share your spoiler-free emoji grid.'],
       'desktop-meltdown': ['NEW 🔥 · ARCADE SURVIVAL', 'Desktop Meltdown (Survival & Practice)', 'Survive a hijacked Mac desktop! Destroy rogue popups, spyware scanners, and glitching apps with real Mac shortcuts (⌘+W, ⌘+H, ⌘+Space, ⌘+Q, ⌘+Z). Includes untimed Slow Practice.'],
       v1g1: ['VOLUME 1 · GAME 1', 'First Steps on Mac', 'Core everyday Mac muscle memory: Spotlight (⌘+Space), Copy/Paste/Cut (⌘+C, ⌘+V, ⌘+X), Undo (⌘+Z), App Switch, and Quit.'],
       v1g2: ['VOLUME 1 · GAME 2', 'Daily Driver', 'Daily workflow speed: Full Screen (⌃+⌘+F), Mission Control & Spaces (⌃+Arrows), Window Cycling (⌘+`), and text styling.'],
@@ -1004,6 +1005,7 @@
       <div class="kv-nav-grid">
         <div class="kv-nav-col">
           <h4>🎮 Games &amp; Modes</h4>
+          <a class="kv-nav-link featured" data-kv-tip="daily-speedrun" href="${root}games/daily-speedrun.html"><span>⚡ Daily Speedrun</span></a>
           <a class="kv-nav-link featured" data-kv-tip="desktop-meltdown" href="${root}games/desktop-meltdown.html"><span>🔥 Desktop Meltdown</span></a>
           <a class="kv-nav-link" data-kv-tip="multiplayer" href="/#multiplayer"><span>⚔️ Split-Screen &amp; Ghost DNA</span></a>
           <div class="kv-vol-group"><div class="kv-vol-label">Volume 1 · Essentials</div>${v1Links}</div>

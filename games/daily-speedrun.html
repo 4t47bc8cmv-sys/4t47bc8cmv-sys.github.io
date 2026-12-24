@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HPCMTG7133"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HPCMTG7133');
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Keyverse Daily Speedrun — 15-Shortcut Global Mac Sprint</title>
+<meta name="description" content="Play the Wordle-style Keyverse Daily Speedrun: race a date-seeded 15-shortcut macOS sprint against the Magic Mouse, earn S/A/B/C ranks, and share your emoji grid.">
+<link rel="canonical" href="https://keyversegames.com/games/daily-speedrun.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0b0e11; --surface: #12161b; --surface-2: #171c22; --border: #262d36;
+    --text: #e7ecef; --muted: #9aa5af; --primary: #13f2b0; --accent-2: #7c9dff;
+    --warn: #f9e2af; --danger: #f38ba8;
+    --font-display: 'JetBrains Mono', 'SF Mono', Menlo, monospace;
+    --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    min-height: 100vh; background: var(--bg); color: var(--text);
+    font-family: var(--font-body); display: flex; flex-direction: column;
+    align-items: center; padding: 76px 16px 48px; line-height: 1.65;
+  }
+  .card {
+    width: 100%; max-width: 780px; background: var(--surface);
+    border: 1px solid var(--border); border-radius: 16px; padding: 24px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+  }
+  .top-row {
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 10px; margin-bottom: 16px;
+  }
+  .daily-badge {
+    font-family: var(--font-display); font-size: 0.78rem; font-weight: 800;
+    color: var(--primary); background: rgba(19, 242, 176, 0.12);
+    border: 1px solid rgba(19, 242, 176, 0.35); padding: 4px 12px; border-radius: 999px;
+  }
+  .countdown-pill {
+    font-family: var(--font-display); font-size: 0.78rem; color: var(--warn);
+    background: var(--surface-2); border: 1px solid var(--border);
+    padding: 4px 12px; border-radius: 999px;
+  }
+  h1 { font-family: var(--font-display); font-size: clamp(1.4rem, 3vw, 1.9rem); margin-bottom: 6px; }
+  .sub { color: var(--muted); font-size: 0.92rem; margin-bottom: 16px; }
+  .mode-bar {
+    display: flex; gap: 8px; flex-wrap: wrap; align-items: center;
+    margin-bottom: 16px; padding: 10px 12px; background: var(--surface-2);
+    border: 1px solid var(--border); border-radius: 12px;
+  }
+  .mode-btn {
+    background: #12161b; color: var(--muted); border: 1px solid var(--border);
+    border-radius: 8px; padding: 7px 14px; font-family: var(--font-display);
+    font-size: 0.8rem; font-weight: 700; cursor: pointer;
+  }
+  .mode-btn.active {
+    background: rgba(19, 242, 176, 0.16); color: var(--primary); border-color: var(--primary);
+  }
+  .arena-box {
+    background: #0d1117; border: 1px solid #2b3544; border-radius: 14px;
+    padding: 24px 20px; text-align: center; position: relative;
+  }
+  .stats-strip {
+    display: flex; justify-content: space-between; font-family: var(--font-display);
+    font-size: 0.82rem; color: var(--muted); margin-bottom: 14px; flex-wrap: wrap; gap: 8px;
+  }
+  .prompt-cat {
+    font-family: var(--font-display); font-size: 0.74rem; text-transform: uppercase;
+    letter-spacing: 0.06em; color: var(--accent-2); margin-bottom: 6px;
+  }
+  .prompt-title { font-size: 1.35rem; font-weight: 800; color: #f0f6fc; margin-bottom: 10px; }
+  .prompt-keys {
+    display: inline-block; font-family: var(--font-display); font-size: 1.05rem;
+    font-weight: 800; color: var(--primary); background: var(--surface-2);
+    border: 1px solid rgba(19, 242, 176, 0.4); padding: 8px 16px; border-radius: 10px;
+    margin-bottom: 12px;
+  }
+  .feedback { min-height: 24px; font-family: var(--font-display); font-size: 0.86rem; font-weight: 700; margin-top: 8px; }
+  .emoji-strip {
+    display: flex; justify-content: center; gap: 4px; flex-wrap: wrap;
+    margin: 14px 0 6px; font-size: 1.05rem; min-height: 24px;
+  }
+  .btn-primary {
+    background: var(--primary); color: #0b0e11; border: none; border-radius: 10px;
+    padding: 12px 24px; font-family: var(--font-display); font-weight: 800;
+    font-size: 0.95rem; cursor: pointer;
+  }
+  .btn-secondary {
+    background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
+    border-radius: 10px; padding: 10px 18px; font-family: var(--font-display);
+    font-weight: 700; font-size: 0.86rem; cursor: pointer;
+  }
+  .btn-secondary:hover { border-color: var(--primary); color: var(--primary); }
+  .result-panel {
+    display: none; background: #141a22; border: 1px solid var(--primary);
+    border-radius: 12px; padding: 20px; margin-top: 16px; text-align: center;
+  }
+  .result-panel.show { display: block; }
+  .result-rank { font-family: var(--font-display); font-size: 1.5rem; font-weight: 900; color: var(--warn); margin-bottom: 6px; }
+  .share-preview {
+    background: #0b0e11; border: 1px solid var(--border); border-radius: 8px;
+    padding: 12px; font-family: var(--font-display); font-size: 0.8rem;
+    color: var(--text); margin: 12px auto; max-width: 520px; white-space: pre-wrap;
+  }
+  .game-guide {
+    width: 100%; max-width: 780px; margin-top: 28px; background: var(--surface);
+    border: 1px solid var(--border); border-radius: 14px; padding: 26px 24px;
+  }
+  .game-guide h2 { font-family: var(--font-display); color: var(--primary); font-size: 1.2rem; margin-bottom: 10px; }
+  .game-guide h3 { font-family: var(--font-display); font-size: 1rem; margin: 16px 0 8px; color: var(--text); }
+  .game-guide p, .game-guide li { color: var(--muted); font-size: 0.92rem; margin-bottom: 10px; }
+  .game-guide ul { padding-left: 20px; }
+  .game-guide-nav {
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+    margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--border); font-size: 0.86rem;
+  }
+  .game-guide-nav a { color: var(--primary); text-decoration: none; font-weight: 700; }
+</style>
+</head>
+<body>
+
+<div class="card" id="daily-card">
+  <div class="top-row">
+    <span class="daily-badge" id="daily-badge">⚡ KEYVERSE DAILY #--</span>
+    <span class="countdown-pill" id="midnight-countdown">Next drop in --:--:--</span>
+  </div>
+  <h1>Daily 15-Shortcut Speedrun</h1>
+  <p class="sub">Every Mac user worldwide gets the exact same 15-shortcut sprint today. Beat the Magic Mouse, lock in your Official Daily Rank, and share your spoiler-free grid.</p>
+
+  <div class="mode-bar">
+    <button type="button" class="mode-btn active" id="mode-official">🏆 Official Daily Run (1/day)</button>
+    <button type="button" class="mode-btn" id="mode-practice">🎯 Practice Run (Unlimited)</button>
+    <label style="margin-left:auto;font-size:0.78rem;color:var(--muted);display:flex;align-items:center;gap:6px;cursor:pointer;">
+      <input type="checkbox" id="fallback-toggle" checked> Browser-safe key fallback
+    </label>
+  </div>
+
+  <div class="arena-box" id="game-screen">
+    <div class="stats-strip">
+      <span id="progress-lbl">Shortcut 0 / 15</span>
+      <span id="timer-lbl" style="color:var(--accent-2);">0.0s</span>
+      <span id="combo-lbl" style="color:var(--primary);">Streak: 0x</span>
+    </div>
+
+    <div id="kv-mouse-race-bar" style="margin-bottom:16px;">
+      <div style="display:flex;justify-content:space-between;font-family:var(--font-display);font-size:0.74rem;color:var(--muted);margin-bottom:5px;">
+        <span id="race-kbd-lbl">⌨️ You: 0%</span>
+        <span>Magic Keyboard vs. Magic Mouse</span>
+        <span id="race-mouse-lbl">🖱️ Mouse: 0%</span>
+      </div>
+      <div style="position:relative;height:18px;background:#161b22;border-radius:999px;border:1px solid #2b3544;overflow:hidden;">
+        <div id="race-fill" style="position:absolute;left:0;top:0;bottom:0;width:0%;background:linear-gradient(90deg,rgba(19,242,176,0.28),rgba(19,242,176,0.75));transition:width 0.15s ease;"></div>
+        <span id="race-mouse-icon" style="position:absolute;top:50%;left:3%;transform:translate(-50%,-50%);font-size:0.85rem;">🖱️</span>
+        <span id="race-kbd-icon" style="position:absolute;top:50%;left:3%;transform:translate(-50%,-50%);font-size:0.85rem;">⌨️</span>
+      </div>
+    </div>
+
+    <div id="start-pane">
+      <p style="color:var(--muted);font-size:0.92rem;margin-bottom:16px;" id="start-desc">Press <strong>Start Daily Sprint</strong> (or hit Enter) to begin today's 15-shortcut sequence.</p>
+      <button type="button" class="btn-primary" id="btn-start">▶ Start Daily Sprint</button>
+    </div>
+
+    <div id="play-pane" style="display:none;">
+      <div class="prompt-cat" id="prompt-cat">CATEGORY</div>
+      <div class="prompt-title" id="prompt-title">Shortcut Action</div>
+      <div class="prompt-keys" id="prompt-keys">⌘ + Space</div>
+      <div>
+        <button type="button" class="btn-secondary" id="btn-tap-complete" title="Tap for touchscreens">⚡ Tap to Trigger (Touch)</button>
+      </div>
+      <div class="feedback" id="feedback"></div>
+    </div>
+
+    <div class="emoji-strip" id="emoji-strip" aria-label="Per-shortcut accuracy grid"></div>
+
+    <div class="result-panel" id="result-panel">
+      <div class="result-rank" id="result-rank">Rank S · 18.4s</div>
+      <div id="result-mouse-delta" style="color:var(--primary);font-family:var(--font-display);font-size:0.88rem;font-weight:700;"></div>
+      <div class="share-preview" id="share-preview"></div>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+        <button type="button" class="btn-primary" id="btn-share">📋 Share Result</button>
+        <button type="button" class="btn-secondary" id="btn-play-practice">🎯 Play Practice Run</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<article class="game-guide">
+  <h2>How the Keyverse Daily Speedrun Works</h2>
+  <p>The <strong>Keyverse Daily Speedrun</strong> is a global, date-seeded macOS keyboard sprint. Every day at 00:00 UTC, a deterministic pseudo-random generator selects the exact same 15-shortcut sequence for every player around the world. Whether you practice on a MacBook Air in Tokyo or an iMac in New York, everyone faces identical shortcuts in the exact same order.</p>
+  <h3>Official Daily Run vs. Practice Mode</h3>
+  <ul>
+    <li><strong>Official Daily Run (1 per UTC day):</strong> Your first official attempt each day is locked to <code>localStorage</code> with your elapsed time, Mastery Rank (S, A, B, or C), Magic Mouse time margin, and per-shortcut emoji grid (<code>🟩</code> clean first-try hit, <code>🟨</code> solved after a miss).</li>
+    <li><strong>Practice Mode (Unlimited):</strong> Want to warm up or replay today's exact 15-shortcut seed without altering your official daily record? Switch to <em>Practice Run</em> anytime.</li>
+    <li><strong>Magic Keyboard vs. Magic Mouse:</strong> The race bar benchmarks your keyboard speed against an average mouse user clicking through menus at 3.2 seconds per action (48.0 seconds for 15 actions).</li>
+  </ul>
+  <h3>Shortcuts Featured in the Daily Pool</h3>
+  <p>Each daily sprint draws from core macOS Finder, Spotlight, Window Management, Screenshot, and Text Editing commands—including <kbd>⌘</kbd>+<kbd>Space</kbd> (Spotlight), <kbd>⌘</kbd>+<kbd>C</kbd>/<kbd>V</kbd>/<kbd>Z</kbd>, <kbd>⌘</kbd>+<kbd>H</kbd> (Hide App), <kbd>⌘</kbd>+<kbd>W</kbd> (Close Window), <kbd>⌘</kbd>+<kbd>Shift</kbd>+<kbd>4</kbd> (Screenshot), and <kbd>⌥ Opt</kbd>+<kbd>←</kbd>/<kbd>→</kbd> (Word Jump). Because browsers reserve <kbd>⌘</kbd>+<kbd>W</kbd> and <kbd>⌘</kbd>+<kbd>Q</kbd> at the OS level, browser-safe single-key fallbacks remain enabled by default.</p>
+  <div class="game-guide-nav">
+    <a href="/">← Back to Keyverse Home</a>
+    <a href="/#games">Browse All Games</a>
+    <a href="../about.html">About Keyverse</a>
+    <a href="../contact.html">Contact</a>
+    <a href="../privacy.html">Privacy Policy</a>
+    <a href="../terms.html">Terms of Service</a>
+  </div>
+</article>
+
+<script src="../js/keyverse-audio.js"></script>
+<script src="../js/keyverse-dj-studio.js"></script>
+<script src="../multiplayer/kv-score-tracker.js"></script>
+<script src="arcade-retention.js"></script>
+<script>
+(function () {
+  const POOL = [
+    { cat: 'Spotlight', title: 'Open Spotlight Search', visual: '⌘ + Space', key: ' ', mod: 'meta' },
+    { cat: 'Editing', title: 'Copy Selection', visual: '⌘ + C', key: 'c', mod: 'meta' },
+    { cat: 'Editing', title: 'Paste Clipboard', visual: '⌘ + V', key: 'v', mod: 'meta' },
+    { cat: 'Editing', title: 'Cut Selection', visual: '⌘ + X', key: 'x', mod: 'meta' },
+    { cat: 'Editing', title: 'Undo Last Action', visual: '⌘ + Z', key: 'z', mod: 'meta' },
+    { cat: 'Editing', title: 'Select All Items', visual: '⌘ + A', key: 'a', mod: 'meta' },
+    { cat: 'Documents', title: 'Save Document', visual: '⌘ + S', key: 's', mod: 'meta' },
+    { cat: 'Documents', title: 'Find in Page', visual: '⌘ + F', key: 'f', mod: 'meta' },
+    { cat: 'Documents', title: 'Bold Highlighted Text', visual: '⌘ + B', key: 'b', mod: 'meta' },
+    { cat: 'Documents', title: 'Italicize Text', visual: '⌘ + I', key: 'i', mod: 'meta' },
+    { cat: 'Windows', title: 'Hide Active App', visual: '⌘ + H', key: 'h', mod: 'meta' },
+    { cat: 'Windows', title: 'Minimize Window', visual: '⌘ + M', key: 'm', mod: 'meta' },
+    { cat: 'Windows', title: 'Close Active Window', visual: '⌘ + W (or W)', key: 'w', mod: 'meta', safe: true },
+    { cat: 'Windows', title: 'Quit Application', visual: '⌘ + Q (or Q)', key: 'q', mod: 'meta', safe: true },
+    { cat: 'Browser', title: 'Open New Tab', visual: '⌘ + T (or T)', key: 't', mod: 'meta', safe: true },
+    { cat: 'Browser', title: 'Focus Address Bar', visual: '⌘ + L', key: 'l', mod: 'meta' },
+    { cat: 'Browser', title: 'Reload Current Page', visual: '⌘ + R (or R)', key: 'r', mod: 'meta', safe: true },
+    { cat: 'Finder', title: 'New Finder Folder', visual: '⇧ + ⌘ + N (or N)', key: 'n', mod: 'meta+shift', safe: true },
+    { cat: 'Finder', title: 'Duplicate Selected File', visual: '⌘ + D', key: 'd', mod: 'meta' },
+    { cat: 'Finder', title: 'Get File Info', visual: '⌘ + I', key: 'i', mod: 'meta' },
+    { cat: 'Finder', title: 'Quick Look Preview', visual: 'Space', key: ' ', mod: '' },
+    { cat: 'Capture', title: 'Full Screen Screenshot', visual: '⇧ + ⌘ + 3', key: '3', mod: 'meta+shift' },
+    { cat: 'Capture', title: 'Region Screenshot', visual: '⇧ + ⌘ + 4', key: '4', mod: 'meta+shift' },
+    { cat: 'Capture', title: 'Screenshot & Recording HUD', visual: '⇧ + ⌘ + 5', key: '5', mod: 'meta+shift' },
+    { cat: 'Text Nav', title: 'Jump Word Left', visual: '⌥ + ←', key: 'arrowleft', mod: 'alt' },
+    { cat: 'Text Nav', title: 'Jump Word Right', visual: '⌥ + →', key: 'arrowright', mod: 'alt' },
+    { cat: 'Text Nav', title: 'Jump to Line Start', visual: '⌘ + ←', key: 'arrowleft', mod: 'meta' },
+    { cat: 'Text Nav', title: 'Jump to Line End', visual: '⌘ + →', key: 'arrowright', mod: 'meta' }
+  ];
+
+  const STORAGE_KEY = 'keyverse_daily_speedrun_v1';
+  const MOUSE_TOTAL_SEC = 15 * 3.2;
+
+  function getUtcDateStr() {
+    return new Date().toISOString().slice(0, 10);
+  }
+
+  function getDailyNumber(dateStr) {
+    const epoch = Date.UTC(2026, 9, 31);
+    const cur = Date.parse(dateStr + 'T00:00:00Z');
+    return Math.max(1, Math.floor((cur - epoch) / 86400000) + 1);
+  }
+
+  function hashSeed(str) {
+    let h = 2166136261;
+    for (let i = 0; i < str.length; i++) {
+      h ^= str.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return h >>> 0;
+  }
+
+  function mulberry32(a) {
+    return function () {
+      let t = (a += 0x6d2b79f5);
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  function getDailySequence(dateStr) {
+    const rng = mulberry32(hashSeed('keyverse-' + dateStr));
+    const copy = POOL.slice();
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(rng() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy.slice(0, 15);
+  }
+
+  const todayStr = getUtcDateStr();
+  const dailyNum = getDailyNumber(todayStr);
+  const sequence = getDailySequence(todayStr);
+
+  document.getElementById('daily-badge').textContent = `⚡ KEYVERSE DAILY #${dailyNum} · ${todayStr}`;
+
+  function updateCountdown() {
+    const now = new Date();
+    const nextMidnight = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + 1, 0, 0, 0);
+    const sec = Math.max(0, Math.floor((nextMidnight - now.getTime()) / 1000));
+    const h = String(Math.floor(sec / 3600)).padStart(2, '0');
+    const m = String(Math.floor((sec % 3600) / 60)).padStart(2, '0');
+    const s = String(sec % 60).padStart(2, '0');
+    document.getElementById('midnight-countdown').textContent = `Next drop in ${h}:${m}:${s}`;
+  }
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+
+  function loadStore() {
+    try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch (_) { return {}; }
+  }
+  function saveStore(obj) {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(obj)); } catch (_) {}
+  }
+
+  let isOfficialMode = true;
+  let running = false;
+  let idx = 0;
+  let combo = 0;
+  let hadMissOnCurrent = false;
+  let grid = [];
+  let startTime = 0;
+  let rafId = null;
+
+  const modeOfficialBtn = document.getElementById('mode-official');
+  const modePracticeBtn = document.getElementById('mode-practice');
+  const startPane = document.getElementById('start-pane');
+  const playPane = document.getElementById('play-pane');
+  const resultPanel = document.getElementById('result-panel');
+  const emojiStrip = document.getElementById('emoji-strip');
+
+  function setMode(official) {
+    isOfficialMode = official;
+    modeOfficialBtn.classList.toggle('active', official);
+    modePracticeBtn.classList.toggle('active', !official);
+    checkSavedOfficial();
+  }
+  modeOfficialBtn.onclick = () => setMode(true);
+  modePracticeBtn.onclick = () => setMode(false);
+
+  function checkSavedOfficial() {
+    const store = loadStore();
+    const saved = store[todayStr];
+    if (isOfficialMode && saved) {
+      running = false;
+      startPane.style.display = 'none';
+      playPane.style.display = 'none';
+      showResultPanel(saved, true);
+    } else {
+      resultPanel.classList.remove('show');
+      if (!running) {
+        startPane.style.display = 'block';
+        playPane.style.display = 'none';
+      }
+    }
+  }
+
+  function renderPrompt() {
+    const item = sequence[idx];
+    document.getElementById('progress-lbl').textContent = `Shortcut ${idx + 1} / 15`;
+    document.getElementById('prompt-cat').textContent = item.cat;
+    document.getElementById('prompt-title').textContent = item.title;
+    document.getElementById('prompt-keys').textContent = item.visual;
+    document.getElementById('feedback').textContent = '';
+    const pct = Math.round((idx / 15) * 100);
+    document.getElementById('race-fill').style.width = pct + '%';
+    document.getElementById('race-kbd-icon').style.left = Math.max(3, Math.min(97, pct)) + '%';
+    document.getElementById('race-kbd-lbl').textContent = `⌨️ You: ${pct}%`;
+  }
+
+  function tickRace() {
+    if (!running) return;
+    const elapsed = (performance.now() - startTime) / 1000;
+    document.getElementById('timer-lbl').textContent = elapsed.toFixed(1) + 's';
+    const mPct = Math.min(100, (elapsed / MOUSE_TOTAL_SEC) * 100);
+    document.getElementById('race-mouse-icon').style.left = Math.max(3, Math.min(97, mPct)) + '%';
+    document.getElementById('race-mouse-lbl').textContent = `🖱️ Mouse: ${Math.round(mPct)}%`;
+    rafId = requestAnimationFrame(tickRace);
+  }
+
+  function startSprint() {
+    const store = loadStore();
+    if (isOfficialMode && store[todayStr]) {
+      checkSavedOfficial();
+      return;
+    }
+    running = true;
+    idx = 0;
+    combo = 0;
+    hadMissOnCurrent = false;
+    grid = [];
+    emojiStrip.innerHTML = '';
+    resultPanel.classList.remove('show');
+    startPane.style.display = 'none';
+    playPane.style.display = 'block';
+    document.getElementById('combo-lbl').textContent = 'Streak: 0x';
+    startTime = performance.now();
+    renderPrompt();
+    tickRace();
+    if (typeof gtag === 'function') {
+      gtag('event', 'daily_speedrun_started', { mode: isOfficialMode ? 'official' : 'practice', daily_num: dailyNum });
+    }
+  }
+
+  function computeRank(elapsedSec, cleanCount) {
+    const acc = (cleanCount / 15) * 100;
+    if (acc >= 93 && elapsedSec <= MOUSE_TOTAL_SEC - 10) return 'S';
+    if (acc >= 80 && elapsedSec <= MOUSE_TOTAL_SEC) return 'A';
+    if (acc >= 66) return 'B';
+    return 'C';
+  }
+
+  function showResultPanel(res, alreadySaved) {
+    emojiStrip.innerHTML = res.grid.map((g) => `<span>${g}</span>`).join('');
+    document.getElementById('progress-lbl').textContent = 'Shortcut 15 / 15';
+    document.getElementById('timer-lbl').textContent = `${res.elapsed}s`;
+    document.getElementById('race-fill').style.width = '100%';
+    document.getElementById('race-kbd-icon').style.left = '97%';
+    document.getElementById('race-kbd-lbl').textContent = '⌨️ You: 100%';
+
+    document.getElementById('result-rank').textContent = `Rank ${res.rank} · ${res.elapsed}s${alreadySaved ? ' (Official Today)' : ''}`;
+    const diff = Number((MOUSE_TOTAL_SEC - res.elapsed).toFixed(1));
+    const deltaMsg = diff >= 0
+      ? `Beat the Magic Mouse by ${diff}s!`
+      : `Magic Mouse finished ${Math.abs(diff)}s faster — try Practice!`;
+    document.getElementById('result-mouse-delta').textContent = deltaMsg;
+
+    const shareText = `Keyverse Daily #${dailyNum} ⚡ ${res.elapsed}s | Rank: ${res.rank}\n${res.grid.join('')}\n${deltaMsg} → https://keyversegames.com/games/daily-speedrun.html`;
+    document.getElementById('share-preview').textContent = shareText;
+    resultPanel.classList.add('show');
+  }
+
+  function finishSprint() {
+    running = false;
+    if (rafId) cancelAnimationFrame(rafId);
+    const elapsed = Number(((performance.now() - startTime) / 1000).toFixed(1));
+    const cleanCount = grid.filter((g) => g === '🟩').length;
+    const rank = computeRank(elapsed, cleanCount);
+    const res = { date: todayStr, dailyNum, elapsed, rank, grid };
+
+    if (isOfficialMode) {
+      const store = loadStore();
+      if (!store[todayStr]) {
+        store[todayStr] = res;
+        saveStore(store);
+      }
+    }
+    if (window.KeyverseAudio) window.KeyverseAudio.playWin();
+    playPane.style.display = 'none';
+    showResultPanel(res, isOfficialMode);
+
+    if (typeof gtag === 'function') {
+      gtag('event', 'daily_speedrun_completed', { mode: isOfficialMode ? 'official' : 'practice', rank, elapsed });
+    }
+  }
+
+  function handleHit() {
+    combo += 1;
+    grid.push(hadMissOnCurrent ? '🟨' : '🟩');
+    hadMissOnCurrent = false;
+    const span = document.createElement('span');
+    span.textContent = grid[grid.length - 1];
+    emojiStrip.appendChild(span);
+
+    document.getElementById('combo-lbl').textContent = `Streak: ${combo}x`;
+    if (window.KeyverseAudio) window.KeyverseAudio.playCorrect(combo);
+
+    idx += 1;
+    if (idx >= sequence.length) {
+      finishSprint();
+    } else {
+      renderPrompt();
+    }
+  }
+
+  function handleMiss(msg) {
+    combo = 0;
+    hadMissOnCurrent = true;
+    document.getElementById('combo-lbl').textContent = 'Streak: 0x';
+    const fb = document.getElementById('feedback');
+    fb.textContent = msg;
+    fb.style.color = '#f38ba8';
+    if (window.KeyverseAudio) window.KeyverseAudio.playMiss();
+  }
+
+  document.getElementById('btn-start').onclick = startSprint;
+  document.getElementById('btn-tap-complete').onclick = () => { if (running) handleHit(); };
+  document.getElementById('btn-play-practice').onclick = () => { setMode(false); startSprint(); };
+  document.getElementById('btn-share').onclick = async () => {
+    const text = document.getElementById('share-preview').textContent;
+    const btn = document.getElementById('btn-share');
+    try {
+      await navigator.clipboard.writeText(text);
+      btn.textContent = '✅ Copied Result!';
+    } catch (_) {
+      btn.textContent = '✅ Ready to Copy Above!';
+    }
+    setTimeout(() => { btn.textContent = '📋 Share Result'; }, 2200);
+  };
+
+  window.addEventListener('keydown', (e) => {
+    if (!running) {
+      if (e.key === 'Enter' && startPane.style.display !== 'none') {
+        e.preventDefault();
+        startSprint();
+      }
+      return;
+    }
+    if (['Shift', 'Control', 'Alt', 'Meta'].includes(e.key)) return;
+    const item = sequence[idx];
+    const k = e.key.toLowerCase();
+    const allowFallback = document.getElementById('fallback-toggle').checked;
+
+    const metaOk = item.mod.includes('meta') ? (e.metaKey || e.ctrlKey || (item.safe && allowFallback)) : true;
+    const shiftOk = item.mod.includes('shift') ? (e.shiftKey || (item.safe && allowFallback)) : true;
+    const altOk = item.mod.includes('alt') ? e.altKey : true;
+
+    if (k === item.key && metaOk && shiftOk && altOk) {
+      e.preventDefault();
+      handleHit();
+    } else if (e.metaKey || e.ctrlKey || e.altKey || item.mod === '' || allowFallback) {
+      e.preventDefault();
+      handleMiss(`❌ Expected ${item.visual}`);
+    }
+  });
+
+  checkSavedOfficial();
+})();
+</script>
+<script src="../js/keyverse-nav.js"></script>
+</body>
+</html>
